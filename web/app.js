@@ -231,10 +231,23 @@
     },120);
   }
 
-  async function openCamera() {
+  async function openCamera(includeAudio=false) {
     if (!navigator.mediaDevices?.getUserMedia) throw new Error(t("cameraUnavailable"));
+    const hasVideo = state.stream && state.stream.getVideoTracks().some(track => track.readyState === "live");
+    const hasAudio = state.stream && state.stream.getAudioTracks().some(track => track.readyState === "live");
+    const recording = state.recorder && state.recorder.state === "recording";
+    const needsNewStream = state.stream && (!hasVideo || (includeAudio && !hasAudio) || (!includeAudio && hasAudio && !recording));
+    if (needsNewStream) {
+      state.stream.getTracks().forEach(track => track.stop());
+      state.stream = null;
+      $("preview").srcObject = null;
+      $("preview").hidden = true;
+    }
     if (!state.stream) {
-      state.stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:true});
+      state.stream = await navigator.mediaDevices.getUserMedia({
+        video:{facingMode:"environment"},
+        audio:includeAudio
+      });
       $("preview").srcObject = state.stream;
       $("preview").hidden = false;
     }
@@ -243,7 +256,7 @@
 
   async function photo() {
     try {
-      const stream = await openCamera();
+      const stream = await openCamera(false);
       const track = stream.getVideoTracks()[0];
       const settings = track.getSettings();
       const w = settings.width || 1280, h = settings.height || 720;
@@ -256,7 +269,7 @@
 
   async function startVideo() {
     try {
-      const stream=await openCamera();
+      const stream=await openCamera(true);
       state.chunks=[];
       state.recorder = new MediaRecorder(stream, {mimeType: MediaRecorder.isTypeSupported("video/webm") ? "video/webm" : ""});
       state.recorder.ondataavailable=e=>{if(e.data.size)state.chunks.push(e.data)};
@@ -266,6 +279,8 @@
         const a=document.createElement("a"); a.href=url; a.download=`arrcc-${Date.now()}.webm`;
         a.textContent=t("saveVideo"); a.className="emergency-link";
         $("mediaStatus").appendChild(document.createElement("br")); $("mediaStatus").appendChild(a);
+        // Stop microphone capture as soon as the user finishes recording.
+        if (state.stream) state.stream.getAudioTracks().forEach(track => track.stop());
       };
       state.recorder.start(500);
       $("video").disabled=true; $("stopVideo").disabled=false;
