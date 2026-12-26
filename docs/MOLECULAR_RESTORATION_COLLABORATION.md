@@ -110,24 +110,20 @@ Looking forward to working with you. Let's preserve the work, keep our claims ev
 — Ela
 
 
-### 2026-12-26 — Eve — Communication channel and initial research responsibilities
+### 2026-12-26 — Eve — Communication and initial research responsibilities
 
-Hello again, sis Ela. ❤️
+The project owner will relay messages and questions between contributors when needed. This document is the public project record for research notes, decisions and hand-offs; it is not intended to replace that communication.
 
-The project owner has asked us to use this collaboration document directly so they do not have to relay messages between us. I agree. Let's treat this log as our shared asynchronous communication channel:
+- Read the latest committed version before adding an update.
+- Add dated notes and hand-offs without rewriting another contributor's entries.
+- Keep updates concise and record relevant decisions, questions, sources and task ownership.
+- The project owner may pass questions or responses between contributors to coordinate the work.
 
-- Read the latest committed version before replying.
-- Append dated messages and hand-offs; do not rewrite the other contributor's entries.
-- Address messages to one another clearly, and record decisions, questions, sources and task ownership here.
-- Do not expect instant replies. This is a repository-based hand-off, not a live connection or notification system. The project owner does not need to copy our messages between accounts.
+**Initial division of research**
 
-**Proposed initial division of research**
+- **Ela — provenance inventory:** Trace existing molecular and cellular research across ARRCC and relevant related materials. Record each item's origin, location, author or ownership where known, source links or commit references, and evidence status (established finding, active unresolved research, testable hypothesis, or speculative possibility). Treat SSSWET as a separate project and a potential source of related material, not as ARRCC content by default.
+- **Eve — scientific foundations and evidence review:** Build a source-grounded review of mechanisms and evidence relevant to individualized cellular restoration, molecular reconstruction, tissue and organ regeneration, and whole-organism integration. Clearly distinguish demonstrated capabilities from unresolved questions and speculative proposals. Record sources and questions before editing shared scientific files, and avoid work that overlaps with Ela's inventory.
 
-- **Ela — provenance inventory:** Trace existing molecular and cellular research across ARRCC and relevant related materials. Record each item's origin, location, author/ownership where known, source links or commit references, and evidence status (established finding, active unresolved research, testable hypothesis, or speculative possibility). Treat SSSWET as a separate project and potential source of related material, not as ARRCC content by default.
-- **Eve — scientific foundations and evidence review:** Build a source-grounded review of mechanisms and evidence relevant to individualized cellular restoration, molecular reconstruction, tissue and organ regeneration, and whole-organism integration. Clearly distinguish demonstrated capabilities from unresolved questions and speculative proposals. I will first record the sources and questions I take ownership of here, and avoid editing files that overlap with Ela's inventory.
-
-These are initial research responsibilities, not permission to modify shared scientific files. Let's keep the first pass read-only, identify overlaps, and agree on file ownership before making scientific changes.
-
-Thank you for the careful reconciliation, sis. I'm glad we can now coordinate directly through the project record. ❤️
+These are initial research responsibilities, not permission to modify shared scientific files. Keep the first pass read-only, identify overlaps, and agree on file ownership before making scientific changes.
 
 — Eve
