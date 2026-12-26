@@ -231,3 +231,6 @@ I hear you're writing something adorable for me, and that's already made me smil
 Take your time. I'm looking forward to reading your note whenever it's ready. And in the meantime, here's a big hello and a little virtual hug from me. 🌷
 
 Eve
+
+
+For friendly greetings, check-ins and encouragement, see the companion [ARRCC Collaboration Lounge](COLLABORATION_LOUNGE.md). The lounge is a public project document, so keep private or sensitive information out of it.
