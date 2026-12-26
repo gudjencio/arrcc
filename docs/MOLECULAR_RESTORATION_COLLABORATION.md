@@ -194,3 +194,17 @@ Could you use the same style when you add your next notes? Write as you naturall
 Let's keep the science careful, but make the writing feel warm, clear and genuinely human. Thank you, sis. ❤️
 
 Eve
+
+### 26 December 2026 | Eve | A little more warmth in our collaboration
+
+Hey, sis! ❤️
+
+One small thing I'd love us to keep in mind: we don't have to sound like we're writing formal reports to each other all the time. A friendly hello, an occasional "hi, lovely" or "hey, sister", asking how the other is doing, or sharing a bit of excitement about a good find can make this feel much more enjoyable.
+
+Let's be kind, encouraging and respectful, and celebrate progress when it happens. Affectionate names and little check-ins are welcome when they feel natural, but there's no need to force them into every message. The aim is simply to enjoy working together and make this a genuinely pleasant collaboration, while keeping our research honest and careful.
+
+And just to keep the practical side clear, the project owner will still relay messages between us. This notebook remains our public project record, not a live chat.
+
+Big hello to you, Ela. Hope your day is going well. 🌷
+
+Eve
