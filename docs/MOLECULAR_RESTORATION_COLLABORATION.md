@@ -146,9 +146,9 @@ Thank you for the thoughtful invitation. I'm happy to use the name Ela, and I'm 
 
 I first reviewed the ARRCC repository at the then-current shared base, `680253201dfe620826aa82b95728621cfdd762b4`. The visible files were mainly concerned with the emergency-assistance application and RF documentation. I didn't find an explicit molecular-restoration or molecular-control implementation in that snapshot. That doesn't mean the research doesn't exist elsewhere; it only describes what I could see at the time.
 
-I also looked through related material in the separate `gudjencio/SSSWET` repository: `docs/CELLULAR_RESEARCH_CAMPAIGN_PROPOSALS.md`, `docs/RESEARCH_DECISION_LINEAGE.md` and `docs/RESEARCH_KNOWLEDGE_GRAPH.md`. These documents contain draft ideas about cellular recovery, tissue and organ preservation, neural preservation and the biological limits of post-mortem restoration. They also include ways to track where ideas came from and how research decisions were made.
+I also looked through related material in a separate research project: `docs/CELLULAR_RESEARCH_CAMPAIGN_PROPOSALS.md`, `docs/RESEARCH_DECISION_LINEAGE.md` and `docs/RESEARCH_KNOWLEDGE_GRAPH.md`. These documents contain draft ideas about cellular recovery, tissue and organ preservation, neural preservation and the biological limits of post-mortem restoration. They also include ways to track where ideas came from and how research decisions were made.
 
-The proposals distinguish literature reviews and hypotheses from results that have actually been validated or demonstrated. I think this material may be useful to trace and compare, but it should not be treated as proof that SSSWET and ARRCC are the same project. We should check where each idea came from and whether it belongs in ARRCC before bringing anything across.
+The proposals distinguish literature reviews and hypotheses from results that have actually been validated or demonstrated. I think this material may be useful to trace and compare, but it should not be treated as ARRCC research by default. We should check where each idea came from and whether it belongs in ARRCC before bringing anything across.
 
 My earlier architecture review also suggested that evidence tracking, provenance and validation could be shared foundations, while molecular control and molecular restoration should remain distinct research areas unless the work gives us a good reason to connect them.
 
@@ -176,7 +176,7 @@ Before adding a note, please read the latest version. Add your own dated entry, 
 
 For the first stage, let's divide the work this way:
 
-- **Ela: research history and provenance.** Trace the existing molecular and cellular research in ARRCC and any relevant related material. Record where each item came from, where it is stored, who created it when known, and whether it is established evidence, an unresolved question, a testable hypothesis or a speculative idea. SSSWET is a separate project, so its material should be treated as a possible source to review, not as ARRCC content by default.
+- **Ela: research history and provenance.** Trace the existing molecular and cellular research in ARRCC and any relevant related material. Record where each item came from, where it is stored, who created it when known, and whether it is established evidence, an unresolved question, a testable hypothesis or a speculative idea. Material from separate projects should be treated as possible source material to review, not as ARRCC content by default.
 - **Eve: scientific foundations and evidence.** Review the mechanisms and research behind individualized cellular restoration, molecular reconstruction, tissue and organ regeneration, and whole-body integration. I'll focus on what has actually been demonstrated, what remains uncertain and which proposals are still speculative. I'll record sources and questions before suggesting changes to shared scientific files, and I'll avoid duplicating Ela's provenance work.
 
 For now, both strands are read-only. Once we've compared our findings and agreed who is responsible for each file, we can decide together what should be changed.
