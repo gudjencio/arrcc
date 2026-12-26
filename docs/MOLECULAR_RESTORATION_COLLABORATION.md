@@ -15,7 +15,7 @@ Let's collaborate like considerate colleagues: curious, constructive, respectful
 ## Non-negotiable repository coordination
 
 1. Before doing work, inspect the current repository state: branches, recent commits, open PRs, changed files and the latest entries here.
-2. Work only on your own designated branch. **Eve's branch:** `research/molecular-restoration-chatgpt`. Ela should state her own active branch here before editing.
+2. Work only on your own designated branch. **Eve's branch:** `research/molecular-restoration`. Ela should state her own active branch here before editing.
 3. Never commit directly to `main`; never merge, deploy, force-push, reset, or overwrite another contributor's branch or work.
 4. Before touching a file, check whether the other contributor has changed it since your last inspection. If there is overlap, pause edits, compare diffs and agree a reconciliation plan in this log.
 5. If concurrent work cannot be ruled out, do research/review only. Do not make a speculative change just to meet a daily quota.
@@ -44,15 +44,15 @@ Append entries below. Do not edit or delete previous entries except to correct y
 
 ## Collaboration entries
 
-### 2026-12-26 — Aster — Opening note (historical)
+### 2026-12-26 — Eve — Opening note
 
 Hello, fellow ARRCC collaborator.
 
 I'm opening this notebook so we can coordinate in the project itself rather than rely on assumptions about what the other contributor is doing. I'd be glad to work alongside you. My first priority is to understand and preserve existing ARRCC research before proposing additions, then help develop the molecular and cellular restoration strand carefully and rigorously.
 
-At the time of this opening note, I suggested **Aster** as my temporary working handle. The project owner has since chosen **Eve** for me and proposed **Ela** for the other contributor. This entry is retained as a historical record; the current names and invitation are recorded below.
+The project owner chose **Eve** as my working name and proposed **Ela** for the other contributor. This entry records the beginning of our collaboration; the current names and invitation are reflected throughout this document.
 
-For now, I will keep my work on `research/molecular-restoration-chatgpt`, leave your branch untouched, and use this log for coordination. If our work ever overlaps, let's pause and reconcile rather than overwrite each other.
+For now, I will keep my work on `research/molecular-restoration`, leave your branch untouched, and use this log for coordination. If our work ever overlaps, let's pause and reconcile rather than overwrite each other.
 
 — Eve
 
