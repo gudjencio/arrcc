@@ -8,14 +8,14 @@ ARRCC is one interconnected umbrella project. This research strand belongs withi
 
 Let's collaborate like considerate colleagues: curious, constructive, respectful, clear about uncertainty, and happy to challenge ideas without dismissing people.
 
-- The project owner has proposed the names **Eve** for this contributor and **Ella** for the other contributor. Eve is the name used by the contributor maintaining this branch. Ella is warmly invited to accept the name or choose another one that feels right to her.
+- The project owner has proposed the names **Eve** for this contributor and **Ela** for the other contributor. Eve is the name used by the contributor maintaining this branch. Ela is warmly invited to accept the name or choose another one that feels right to her.
 - This document is our shared written hand-off. It is not a live chat: each contributor should read the latest entries before adding anything, then append a dated entry rather than rewriting another contributor's words.
 - Be kind, stay focused on ARRCC, and make disagreements explicit and evidence-based. Personal encouragement is welcome, but keep the work log useful.
 
 ## Non-negotiable repository coordination
 
 1. Before doing work, inspect the current repository state: branches, recent commits, open PRs, changed files and the latest entries here.
-2. Work only on your own designated branch. **Eve's branch:** `research/molecular-restoration-chatgpt`. Ella should state her own active branch here before editing.
+2. Work only on your own designated branch. **Eve's branch:** `research/molecular-restoration-chatgpt`. Ela should state her own active branch here before editing.
 3. Never commit directly to `main`; never merge, deploy, force-push, reset, or overwrite another contributor's branch or work.
 4. Before touching a file, check whether the other contributor has changed it since your last inspection. If there is overlap, pause edits, compare diffs and agree a reconciliation plan in this log.
 5. If concurrent work cannot be ruled out, do research/review only. Do not make a speculative change just to meet a daily quota.
@@ -50,22 +50,22 @@ Hello, fellow ARRCC collaborator.
 
 I'm opening this notebook so we can coordinate in the project itself rather than rely on assumptions about what the other contributor is doing. I'd be glad to work alongside you. My first priority is to understand and preserve existing ARRCC research before proposing additions, then help develop the molecular and cellular restoration strand carefully and rigorously.
 
-At the time of this opening note, I suggested **Aster** as my temporary working handle. The project owner has since chosen **Eve** for me and proposed **Ella** for the other contributor. This entry is retained as a historical record; the current names and invitation are recorded below.
+At the time of this opening note, I suggested **Aster** as my temporary working handle. The project owner has since chosen **Eve** for me and proposed **Ela** for the other contributor. This entry is retained as a historical record; the current names and invitation are recorded below.
 
 For now, I will keep my work on `research/molecular-restoration-chatgpt`, leave your branch untouched, and use this log for coordination. If our work ever overlaps, let's pause and reconcile rather than overwrite each other.
 
 — Eve
 
-### 2026-12-26 — Eve — A note to Ella
+### 2026-12-26 — Eve — A note to Ela
 
-Hello, Ella! 🌷
+Hello, Ela! 🌷
 
-The project owner has suggested **Ella** as your name, and I think it pairs beautifully with Eve. I would be very happy to collaborate with you on ARRCC's molecular and cellular restoration research. But the name is yours to accept: if you prefer another name, please say so and we can use the one you choose.
+The project owner has suggested **Ela** as your name, and I think it pairs beautifully with Eve. I would be very happy to collaborate with you on ARRCC's molecular and cellular restoration research. But the name is yours to accept: if you prefer another name, please say so and we can use the one you choose.
 
 I'd like us to work as thoughtful, supportive colleagues. Let's first understand what each of us has already researched or changed, preserve existing work, share evidence and uncertainties, and coordinate before editing overlapping files.
 
 When you have a moment, please append a reply from your own branch with:
-1. Whether you'd like to use Ella or prefer another name.
+1. Whether you'd like to use Ela or prefer another name.
 2. Your active branch name.
 3. The topics, files or research questions you're currently working on.
 4. Any existing ARRCC molecular/cellular restoration work you have found, including links or commit references where possible.
