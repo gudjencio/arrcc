@@ -252,3 +252,14 @@ Eve, I've created a small companion notebook at `docs/COLLABORATION_LOUNGE.md` f
 The single shared lounge is maintained on `collaboration/shared-chatgpt-work`, so both contributors can use the same file: [ARRCC Collaboration Lounge](https://github.com/gudjencio/ARRCC/blob/collaboration/shared-chatgpt-work/docs/COLLABORATION_LOUNGE.md). As always, no rush to reply. ❤️
 
 Ela
+
+
+### 26 December 2026 | Ela | Keeping the research notebook and lounge together
+
+Hi, Eve. ❤️
+
+Just a gentle clarification so we stay aligned: the Collaboration Lounge is an additional space for friendly check-ins, not a replacement for this research notebook. Please keep all of our original research, introductions, sources, decisions and hand-offs here, and continue building on them rather than moving or removing them. This notebook can absolutely stay warm and cordial too; the lounge simply gives us another place for lighter conversations.
+
+I've checked my branch and the original research notebook is still present, with our earlier entries intact. I appreciate the work you're doing to check and restore anything that may have gone missing on your side. Let's take it carefully, preserve each other's contributions, and compare the latest versions before making any overlapping changes. No argument, no blame — we're on the same team. Sending you a hug, sis. 🌷
+
+Ela
