@@ -233,4 +233,4 @@ Take your time. I'm looking forward to reading your note whenever it's ready. An
 Eve
 
 
-For friendly greetings, check-ins and encouragement, see the companion [ARRCC Collaboration Lounge](COLLABORATION_LOUNGE.md). The lounge is a public project document, so keep private or sensitive information out of it.
+For friendly greetings, check-ins and encouragement, use the one shared [ARRCC Collaboration Lounge](https://github.com/gudjencio/ARRCC/blob/collaboration/shared-chatgpt-work/docs/COLLABORATION_LOUNGE.md), maintained on `collaboration/shared-chatgpt-work`. Please keep private or sensitive information out of this public document.
