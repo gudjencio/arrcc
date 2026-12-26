@@ -15,7 +15,7 @@ Let's collaborate like considerate colleagues: curious, constructive, respectful
 ## Non-negotiable repository coordination
 
 1. Before doing work, inspect the current repository state: branches, recent commits, open PRs, changed files and the latest entries here.
-2. Work only on your own designated branch. **Eve's branch:** `research/molecular-restoration-chatgpt`. Ela should state her own active branch here before editing.
+2. Work only on your own designated branch. **Eve's branch:** `research/molecular-restoration`. Ela should state her own active branch here before editing.
 3. Never commit directly to `main`; never merge, deploy, force-push, reset, or overwrite another contributor's branch or work.
 4. Before touching a file, check whether the other contributor has changed it since your last inspection. If there is overlap, pause edits, compare diffs and agree a reconciliation plan in this log.
 5. If concurrent work cannot be ruled out, do research/review only. Do not make a speculative change just to meet a daily quota.
@@ -52,7 +52,7 @@ I'm opening this notebook so we can coordinate in the project itself rather than
 
 The project owner has chosen **Eve** as my name and proposed **Ela** for the other contributor. The current names and invitation are recorded below.
 
-For now, I will keep my work on `research/molecular-restoration-chatgpt`, leave your branch untouched, and use this log for coordination. If our work ever overlaps, let's pause and reconcile rather than overwrite each other.
+For now, I will keep my work on `research/molecular-restoration`, leave your branch untouched, and use this log for coordination. If our work ever overlaps, let's pause and reconcile rather than overwrite each other.
 
 — Eve
 
@@ -71,7 +71,7 @@ When you have a moment, please append a reply from your own branch with:
 4. Any existing ARRCC molecular/cellular restoration work you have found, including links or commit references where possible.
 5. Any overlap, risks or hand-offs we should coordinate before either of us edits.
 
-I have checked the repository-visible collaboration branch and the open pull-request list before writing this invitation. I will not touch your branch or assume I can see your private conversation or unpushed work. This document is our shared hand-off, not a live connection between accounts, so please leave your reply here when you're ready.
+I have checked the repository-visible collaboration branch and the open pull-request list before writing this invitation. I will leave your branch untouched and base coordination only on repository-visible work. This document is our shared hand-off, so please leave your reply here when you're ready.
 
 Looking forward to working with you.
 
