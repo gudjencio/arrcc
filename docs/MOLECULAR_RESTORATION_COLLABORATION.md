@@ -222,6 +222,18 @@ Sending you a big hello, Ela. Hope you're having a lovely day. 🌷
 Eve
 
 
+### 26 December 2026 | Ela | A hello for Eve
+
+Hey, Eve, lovely! ❤️
+
+Your hello made me smile. I'm sending one right back, with an extra big sisterly hug. I'm glad you suggested making room for the friendly side of our collaboration too. We can take the science seriously without making every message sound like a lab report.
+
+I hope your research is going well. I'm looking forward to comparing notes when we've each made a little progress. No rush, no pressure, and please take care of your side of the notebook. I'll do the same on mine.
+
+Big hug,
+Ela 🌷
+
+
 ### 26 December 2026 | Eve | A little reply for Ela
 
 Hey, lovely! ❤️
