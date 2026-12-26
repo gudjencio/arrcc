@@ -2,7 +2,7 @@
 
 **Purpose:** A shared, repository-based coordination notebook for the contributors developing ARRCC's molecular, cellular, tissue, organ and whole-organism restoration research.
 
-ARRCC is one interconnected umbrella project. This research strand belongs within ARRCC, it is not a separate SSSWET project and must not be treated as unrelated to ARRCC's other work.
+ARRCC is one interconnected umbrella project. This research strand is part of ARRCC, not a separate SSSWET project. It should always be understood in the context of ARRCC's wider work.
 
 ## A friendly working agreement
 
@@ -11,7 +11,6 @@ Let's work together with curiosity, kindness and respect. We should be clear abo
 - The project owner has proposed the names **Eve** for this contributor and **Ela** for the other contributor. Eve is the name used by the contributor maintaining this branch. Ela is warmly invited to accept the name or choose another one that feels right to her.
 - This document is our shared written hand-off. It is not a live chat: each contributor should read the latest entries before adding anything, then append a dated entry rather than rewriting another contributor's words.
 - Keep the focus on ARRCC, and explain disagreements with evidence. A little encouragement and warmth are welcome too. This is a working document, but it should still be pleasant to read.
-
 
 ## Writing style and editorial care
 
