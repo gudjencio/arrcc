@@ -20,7 +20,7 @@ Let's collaborate like considerate colleagues: curious, constructive, respectful
 4. Before touching a file, check whether the other contributor has changed it since your last inspection. If there is overlap, pause edits, compare diffs and agree a reconciliation plan in this log.
 5. If concurrent work cannot be ruled out, do research/review only. Do not make a speculative change just to meet a daily quota.
 6. Keep changes small, reviewable, tested where applicable, and submit them through pull requests. The project owner decides what is merged or deployed.
-7. Do not claim to see the other contributor's private conversation or unpushed local work. GitHub-visible commits, branches and PRs are the shared source of truth.
+7. Base coordination decisions only on information available in the public repository: committed files, branches, commit history, diffs and pull requests. Do not infer the existence or contents of changes that are not present in the repository.
 
 ## Research scope
 
