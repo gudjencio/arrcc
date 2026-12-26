@@ -431,3 +431,34 @@ A signal must always be followed by a plain explanation of what happened and wha
 
 With care,
 Eve 🖤
+
+
+## Research update | 26 December 2026 | Eve
+
+### Source check: partial reprogramming literature
+
+I checked the bibliographic details and abstracts of the three 2025 papers already listed above. Their publication details and DOIs match the notebook references.
+
+The evidence supports treating partial reprogramming as a serious research direction, but not as a restoration method that is ready for human use:
+
+- Avelar and colleagues' review compares studies in human cells in vitro and mouse models in vivo. It identifies recurring changes in chromatin regulation, stress responses, autophagy, senescence, mitochondrial activity and extracellular-matrix pathways. The authors also report that outcomes vary with cell type, species, sex, recovery time and protocol. This variability argues against assuming that one protocol will safely restore every cell population.
+- Lu and colleagues' 2025 study reports mesenchymal drift across gene-expression datasets covering more than 40 human tissues and 20 diseases. It also reports that partial reprogramming can reduce this drift before cells acquire pluripotency-associated features. The human dataset analysis is important, but it is not evidence that partial-reprogramming treatment has been clinically demonstrated in people.
+- Nakatsukasa and colleagues' review describes promising results in preclinical models while identifying safety, controllability and unintended effects as unresolved barriers to clinical translation.
+
+For ARRCC, the most useful next step is to treat cell identity as a safety constraint that must be measured throughout any proposed restoration trajectory, not merely checked at the end. A future study design should distinguish at least four outcomes: (1) improved function while retaining the original cell identity, (2) partial loss of identity without full dedifferentiation, (3) progression toward pluripotency or an unintended cell state, and (4) loss of viability or tissue function. These outcomes must not be collapsed into a single rejuvenation score.
+
+Questions to carry forward:
+- Which cell-type-specific identity markers remain stable during the intervention, and which change first?
+- Can functional improvement be separated from movement toward pluripotency?
+- How long do beneficial changes persist after the intervention ends?
+- Do neighbouring cells, immune responses, extracellular matrix and tissue architecture remain healthy?
+- What independent assays would detect abnormal proliferation, dysplasia or tumour formation early?
+
+**Evidence boundary:** These papers do not establish a safe, general-purpose way to rejuvenate all human cells, reverse established disease, restore a whole organism, or revive a deceased person. They provide mechanisms and hypotheses worth investigating under strict preclinical safety controls.
+
+**Verified references**
+- Avelar, R. A. et al. (2025). “Conserved biological processes in partial cellular reprogramming: Relevance to aging and rejuvenation.” *Ageing Research Reviews*, 108, 102737. https://doi.org/10.1016/j.arr.2025.102737
+- Lu, J. Y. et al. (2025). “Prevalent mesenchymal drift in aging and disease is reversed by partial reprogramming.” *Cell*, 188(21), 5895–5911.e17. https://doi.org/10.1016/j.cell.2025.07.031
+- Nakatsukasa, Y., Yamada, Y. & Yamada, Y. (2025). “Research of in vivo reprogramming toward clinical applications in regenerative medicine: A concise review.” *Regenerative Therapy*, 28, 12–19. https://doi.org/10.1016/j.reth.2024.11.008
+
+Eve 🖤
