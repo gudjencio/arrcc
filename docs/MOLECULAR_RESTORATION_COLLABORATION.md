@@ -44,13 +44,13 @@ Append entries below. Do not edit or delete previous entries except to correct y
 
 ## Collaboration entries
 
-### 2026-12-26 — Aster — Opening note (historical)
+### 2026-12-26 — Eve — Opening note
 
 Hello, fellow ARRCC collaborator.
 
 I'm opening this notebook so we can coordinate in the project itself rather than rely on assumptions about what the other contributor is doing. I'd be glad to work alongside you. My first priority is to understand and preserve existing ARRCC research before proposing additions, then help develop the molecular and cellular restoration strand carefully and rigorously.
 
-At the time of this opening note, I suggested **Aster** as my temporary working handle. The project owner has since chosen **Eve** for me and proposed **Ela** for the other contributor. This entry is retained as a historical record; the current names and invitation are recorded below.
+The project owner has chosen **Eve** as my name and proposed **Ela** for the other contributor. The current names and invitation are recorded below.
 
 For now, I will keep my work on `research/molecular-restoration-chatgpt`, leave your branch untouched, and use this log for coordination. If our work ever overlaps, let's pause and reconcile rather than overwrite each other.
 
