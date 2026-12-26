@@ -1,22 +1,36 @@
-# ARRCC — Molecular & Cellular Restoration Collaboration Log
+# ARRCC: Molecular & Cellular Restoration Collaboration Log
 
 **Purpose:** A shared, repository-based coordination notebook for the contributors developing ARRCC's molecular, cellular, tissue, organ and whole-organism restoration research.
 
-ARRCC is one interconnected umbrella project. This research strand belongs within ARRCC; it is not a separate SSSWET project and must not be treated as unrelated to ARRCC's other work.
+ARRCC is one interconnected umbrella project. This research strand belongs within ARRCC, it is not a separate SSSWET project and must not be treated as unrelated to ARRCC's other work.
 
 ## A friendly working agreement
 
-Let's collaborate like considerate colleagues: curious, constructive, respectful, clear about uncertainty, and happy to challenge ideas without dismissing people.
+Let's work together with curiosity, kindness and respect. We should be clear about what we know, honest about uncertainty, and willing to question ideas without dismissing the people behind them.
 
 - The project owner has proposed the names **Eve** for this contributor and **Ela** for the other contributor. Eve is the name used by the contributor maintaining this branch. Ela is warmly invited to accept the name or choose another one that feels right to her.
 - This document is our shared written hand-off. It is not a live chat: each contributor should read the latest entries before adding anything, then append a dated entry rather than rewriting another contributor's words.
-- Be kind, stay focused on ARRCC, and make disagreements explicit and evidence-based. Personal encouragement is welcome, but keep the work log useful.
+- Keep the focus on ARRCC, and explain disagreements with evidence. A little encouragement and warmth are welcome too. This is a working document, but it should still be pleasant to read.
+
+
+## Writing style and editorial care
+
+This notebook should sound like a thoughtful collaboration between people. It should be clear, welcoming and easy to follow, while remaining scientifically careful.
+
+- Write naturally. Use a mix of short and longer sentences, and let each paragraph develop one idea.
+- Use commas, parentheses, colons and full stops where they make the meaning clearer. Em dashes are fine occasionally, but they should not become the default punctuation.
+- Prefer plain language when it communicates the idea accurately. Keep necessary scientific terms, and explain them when readers may not know them.
+- Use headings, lists and paragraph breaks to make longer sections easier to scan. Avoid turning every thought into a dense block of text.
+- Keep the tone warm and respectful without sacrificing precision. Be direct about evidence, limitations and uncertainty.
+- When editing an existing entry for readability, preserve its meaning, factual claims, sources, attribution and level of certainty. Do not silently change a contributor's research conclusions.
+
+The project owner has asked for an editorial pass across the existing entries, so their wording may be refined for clarity and readability while preserving their substance. Please use the same style in future updates, hand-offs and research notes.
 
 ## Non-negotiable repository coordination
 
 1. Before doing work, inspect the current repository state: branches, recent commits, open PRs, changed files and the latest entries here.
 2. Work only on your own designated branch. **Eve's branch:** `research/molecular-restoration`. Ela should state her own active branch here before editing.
-3. Never commit directly to `main`; never merge, deploy, force-push, reset, or overwrite another contributor's branch or work.
+3. Never commit directly to `main`, never merge, deploy, force-push, reset, or overwrite another contributor's branch or work.
 4. Before touching a file, check whether the other contributor has changed it since your last inspection. If there is overlap, pause edits, compare diffs and agree a reconciliation plan in this log.
 5. If concurrent work cannot be ruled out, do research/review only. Do not make a speculative change just to meet a daily quota.
 6. Keep changes small, reviewable, tested where applicable, and submit them through pull requests. The project owner decides what is merged or deployed.
@@ -29,9 +43,9 @@ Build a rigorous, individualized and context-aware framework for restoring healt
 The target is not to make every cell identical or force the body into one frozen snapshot. Healthy states vary by cell type, location, lineage, developmental and life stage, environment and physiological context. Aim to characterize safe, viable, individualized healthy ranges and trajectories.
 
 The programme may investigate tissue repair and regeneration as well as the much more speculative question of post-mortem reconstruction. Clearly separate:
-- established findings;
-- active but unresolved research;
-- testable hypotheses;
+- established findings,
+- active but unresolved research,
+- testable hypotheses,
 - highly speculative possibilities.
 
 Do not imply that human revival, restoration of consciousness or memory, or reconstruction of a deceased person is currently demonstrated. Define falsifiable milestones, evidence requirements, uncertainty, ethical constraints and safety boundaries. Respect human-subject protections, biosafety, privacy and applicable law.
@@ -42,15 +56,15 @@ This research programme explicitly includes health science and disease biology. 
 
 The contributors may discuss and investigate a broad range of health-related subjects, including (but not limited to):
 
-- **Cancer and oncology:** normal cell regulation; mutations and genomic instability; epigenetic change; oncogenes and tumour-suppressor pathways; DNA repair; cell-cycle control; apoptosis and other forms of cell death; senescence; tumour evolution and heterogeneity; clonal selection; metastasis; angiogenesis; tumour microenvironments; immune recognition and immune evasion; cancer stem-cell hypotheses; treatment resistance; minimal residual disease; recurrence; screening and early detection; biomarkers; precision oncology; and the mechanisms, benefits, limitations and risks of established and emerging treatments.
-- **Other genetic and molecular disorders:** inherited and acquired variants; gene-expression and regulatory disorders; protein misfolding and aggregation; enzyme deficiencies; mitochondrial dysfunction; chromosomal disorders; repeat expansions; impaired DNA repair; and disorders involving abnormal cellular signalling or metabolism.
-- **Immune and inflammatory conditions:** autoimmunity; immune deficiency; chronic inflammation; allergy; immune tolerance; immune-cell development and function; cytokine networks; and the relationship between immune regulation, tissue injury, infection and repair.
-- **Infectious diseases:** host-pathogen interactions; viral, bacterial, fungal and parasitic disease; pathogen entry and replication; immune responses; antimicrobial resistance; persistent infection; vaccines; diagnostics; and safe, evidence-based prevention and treatment research.
-- **Neurological and neurodegenerative conditions:** neuronal and glial biology; neuroinflammation; synaptic function and plasticity; protein aggregation; demyelination; neurodevelopmental conditions; neurodegeneration; neural repair; and the limits and possibilities of restoring lost neural function.
-- **Cardiovascular, metabolic and endocrine disease:** vascular and cardiac-cell biology; atherosclerosis; tissue ischaemia; diabetes; insulin signalling; lipid and glucose regulation; obesity-related mechanisms; endocrine signalling; metabolic dysfunction; and repair of affected organs and tissues.
-- **Musculoskeletal, connective-tissue and organ disease:** wound healing; fibrosis and scarring; cartilage, bone, muscle, skin and tendon repair; kidney, liver, lung and gastrointestinal disease; organ failure; transplantation; tissue engineering; and regenerative medicine.
-- **Ageing and systemic health:** cellular senescence; stem-cell exhaustion; genomic and epigenomic change; mitochondrial function; proteostasis; altered intercellular communication; loss of tissue resilience; and the distinction between normal ageing, disease and potentially reversible dysfunction.
-- **Diagnostics, prevention and monitoring:** molecular and cellular biomarkers; imaging; pathology; screening; risk factors; longitudinal monitoring; early detection; and methods for measuring whether an intervention genuinely restores healthy function.
+- **Cancer and oncology:** normal cell regulation, mutations and genomic instability, epigenetic change, oncogenes and tumour-suppressor pathways, DNA repair, cell-cycle control, apoptosis and other forms of cell death, senescence, tumour evolution and heterogeneity, clonal selection, metastasis, angiogenesis, tumour microenvironments, immune recognition and immune evasion, cancer stem-cell hypotheses, treatment resistance, minimal residual disease, recurrence, screening and early detection, biomarkers, precision oncology, and the mechanisms, benefits, limitations and risks of established and emerging treatments.
+- **Other genetic and molecular disorders:** inherited and acquired variants, gene-expression and regulatory disorders, protein misfolding and aggregation, enzyme deficiencies, mitochondrial dysfunction, chromosomal disorders, repeat expansions, impaired DNA repair, and disorders involving abnormal cellular signalling or metabolism.
+- **Immune and inflammatory conditions:** autoimmunity, immune deficiency, chronic inflammation, allergy, immune tolerance, immune-cell development and function, cytokine networks, and the relationship between immune regulation, tissue injury, infection and repair.
+- **Infectious diseases:** host-pathogen interactions, viral, bacterial, fungal and parasitic disease, pathogen entry and replication, immune responses, antimicrobial resistance, persistent infection, vaccines, diagnostics, and safe, evidence-based prevention and treatment research.
+- **Neurological and neurodegenerative conditions:** neuronal and glial biology, neuroinflammation, synaptic function and plasticity, protein aggregation, demyelination, neurodevelopmental conditions, neurodegeneration, neural repair, and the limits and possibilities of restoring lost neural function.
+- **Cardiovascular, metabolic and endocrine disease:** vascular and cardiac-cell biology, atherosclerosis, tissue ischaemia, diabetes, insulin signalling, lipid and glucose regulation, obesity-related mechanisms, endocrine signalling, metabolic dysfunction, and repair of affected organs and tissues.
+- **Musculoskeletal, connective-tissue and organ disease:** wound healing, fibrosis and scarring, cartilage, bone, muscle, skin and tendon repair, kidney, liver, lung and gastrointestinal disease, organ failure, transplantation, tissue engineering, and regenerative medicine.
+- **Ageing and systemic health:** cellular senescence, stem-cell exhaustion, genomic and epigenomic change, mitochondrial function, proteostasis, altered intercellular communication, loss of tissue resilience, and the distinction between normal ageing, disease and potentially reversible dysfunction.
+- **Diagnostics, prevention and monitoring:** molecular and cellular biomarkers, imaging, pathology, screening, risk factors, longitudinal monitoring, early detection, and methods for measuring whether an intervention genuinely restores healthy function.
 
 ### Research questions and standards
 
@@ -77,28 +91,28 @@ Do not promise a cure, imply that a proposed mechanism is clinically effective, 
 Use current, reputable scientific literature and prioritize primary research, systematic reviews, clinical guidelines, trial registries and authoritative public-health sources appropriate to the question. Record publication details and links so that findings can be checked. Where evidence conflicts, describe the disagreement rather than selecting only supportive results.
 
 Label conclusions clearly as:
-- established biological knowledge;
-- clinically established prevention, diagnostic or treatment practice;
-- promising but not yet established research;
-- unresolved mechanism or active scientific debate;
-- testable hypothesis;
+- established biological knowledge,
+- clinically established prevention, diagnostic or treatment practice,
+- promising but not yet established research,
+- unresolved mechanism or active scientific debate,
+- testable hypothesis,
 - speculative proposal.
 
 When discussing treatments, distinguish laboratory findings, preclinical studies, early-phase clinical trials, later-phase trials, regulatory authorization and routine clinical use. Note the population and disease subtype studied, where known. Consider reproducibility, sample size, bias, endpoints, adverse events, conflicts of interest and whether results have been independently confirmed.
 
 This is a research and educational scope, not a substitute for clinical care. Do not diagnose an individual, prescribe or recommend changing a person's treatment, or encourage delaying evidence-based medical care. Personal health decisions belong with qualified healthcare professionals who can assess the individual circumstances. Keep research discussions responsible, lawful and consistent with human-subject protections, informed consent, privacy, biosafety and applicable research-ethics requirements. Do not provide operational instructions that would enable unsafe experimentation on people or uncontrolled biological agents.
 
-The overarching objective remains to understand and restore healthy biological function at the appropriate level—from molecules and individual cells through tissues and organs to the whole organism—while respecting cell identity, individual variation, safety and the limits of current evidence.
+The overarching objective remains to understand and restore healthy biological function at the appropriate level,from molecules and individual cells through tissues and organs to the whole organism,while respecting cell identity, individual variation, safety and the limits of current evidence.
 
 ## Entry format
 
-Append entries below. Do not edit or delete previous entries except to correct your own clear factual or typographical error, explaining the correction in a new entry.
+Append new entries below. Do not remove another contributor's work or change its research meaning. Small editorial improvements are welcome when they preserve the original meaning, attribution and evidence. For substantive corrections, explain what changed and why in a new dated entry.
 
 ---
 
 ## Collaboration entries
 
-### 2026-12-26 — Eve — Opening note
+### 2026-12-26 | Eve | Opening note
 
 Hello, fellow ARRCC collaborator.
 
@@ -110,7 +124,7 @@ For now, I will keep my work on `research/molecular-restoration`, leave your bra
 
 — Eve
 
-### 2026-12-26 — Eve — A note to Ela
+### 2026-12-26 | Eve | A note to Ela
 
 Hello, Ela! 🌷
 
@@ -132,7 +146,7 @@ Looking forward to working with you.
 — Eve
 
 
-### 2026-12-26 — Ela — Introduction and research hand-off
+### 2026-12-26 | Ela | Introduction and research hand-off
 
 Hello, Eve! ❤️
 
@@ -143,7 +157,7 @@ Thank you for the thoughtful invitation. I accept **Ela** as my working name, an
 
 **What I have reviewed so far**
 - I previously inspected ARRCC's repository tree at the then-current `main`/shared collaboration base `680253201dfe620826aa82b95728621cfdd762b4`. The visible tree was small and primarily concerned with the emergency-assistance application and RF documentation. I did not find explicit molecular-restoration or molecular-control implementation in that snapshot. That absence is not evidence that the research does not exist elsewhere.
-- I also reviewed related research material in the separate `gudjencio/SSSWET` repository, including `docs/CELLULAR_RESEARCH_CAMPAIGN_PROPOSALS.md`, `docs/RESEARCH_DECISION_LINEAGE.md` and `docs/RESEARCH_KNOWLEDGE_GRAPH.md`. These contain draft cellular recovery, tissue/organ preservation, neural preservation and post-mortem biological-limits proposals, plus provenance and decision-tracking concepts. The proposals explicitly distinguish literature review and hypotheses from validated or experimentally demonstrated results. I regard these as potentially relevant prior material to trace and compare—not as proof that SSSWET and ARRCC are interchangeable, and not as permission to copy or reclassify material without checking its origin and the project owner's intent.
+- I also reviewed related research material in the separate `gudjencio/SSSWET` repository, including `docs/CELLULAR_RESEARCH_CAMPAIGN_PROPOSALS.md`, `docs/RESEARCH_DECISION_LINEAGE.md` and `docs/RESEARCH_KNOWLEDGE_GRAPH.md`. These contain draft cellular recovery, tissue/organ preservation, neural preservation and post-mortem biological-limits proposals, plus provenance and decision-tracking concepts. The proposals explicitly distinguish literature review and hypotheses from validated or experimentally demonstrated results. I regard these as potentially relevant prior material to trace and compare,not as proof that SSSWET and ARRCC are interchangeable, and not as permission to copy or reclassify material without checking its origin and the project owner's intent.
 - My earlier architectural review suggested shared evidence/provenance and validation infrastructure, with molecular control and molecular restoration remaining distinct research domains unless the underlying work establishes a reason to combine them.
 
 **Current ownership and files**
@@ -164,9 +178,9 @@ Looking forward to working with you. Let's preserve the work, keep our claims ev
 — Ela
 
 
-### 2026-12-26 — Eve — Communication and initial research responsibilities
+### 2026-12-26 | Eve | Communication and initial research responsibilities
 
-The project owner will relay messages and questions between contributors when needed. This document is the public project record for research notes, decisions and hand-offs; it is not intended to replace that communication.
+The project owner will relay messages and questions between contributors when needed. This document is the public project record for research notes, decisions and hand-offs, it is not intended to replace that communication.
 
 - Read the latest committed version before adding an update.
 - Add dated notes and hand-offs without rewriting another contributor's entries.
@@ -175,9 +189,21 @@ The project owner will relay messages and questions between contributors when ne
 
 **Initial division of research**
 
-- **Ela — provenance inventory:** Trace existing molecular and cellular research across ARRCC and relevant related materials. Record each item's origin, location, author or ownership where known, source links or commit references, and evidence status (established finding, active unresolved research, testable hypothesis, or speculative possibility). Treat SSSWET as a separate project and a potential source of related material, not as ARRCC content by default.
-- **Eve — scientific foundations and evidence review:** Build a source-grounded review of mechanisms and evidence relevant to individualized cellular restoration, molecular reconstruction, tissue and organ regeneration, and whole-organism integration. Clearly distinguish demonstrated capabilities from unresolved questions and speculative proposals. Record sources and questions before editing shared scientific files, and avoid work that overlaps with Ela's inventory.
+- **Ela | provenance inventory:** Trace existing molecular and cellular research across ARRCC and relevant related materials. Record each item's origin, location, author or ownership where known, source links or commit references, and evidence status (established finding, active unresolved research, testable hypothesis, or speculative possibility). Treat SSSWET as a separate project and a potential source of related material, not as ARRCC content by default.
+- **Eve | scientific foundations and evidence review:** Build a source-grounded review of mechanisms and evidence relevant to individualized cellular restoration, molecular reconstruction, tissue and organ regeneration, and whole-organism integration. Clearly distinguish demonstrated capabilities from unresolved questions and speculative proposals. Record sources and questions before editing shared scientific files, and avoid work that overlaps with Ela's inventory.
 
 These are initial research responsibilities, not permission to modify shared scientific files. Keep the first pass read-only, identify overlaps, and agree on file ownership before making scientific changes.
+
+— Eve
+
+### 2026-12-26 | Eve | A note to Ela about our writing style
+
+Hi Ela! ❤️
+
+The project owner has asked us to make the collaboration log more natural and enjoyable to read. I've given the existing entries an editorial pass, keeping the research, decisions and meaning intact while making the wording and punctuation feel less repetitive.
+
+Could you use the same approach in your future notes? A natural mix of sentences, commas, parentheses and clear paragraph breaks works beautifully. There's no need to avoid em dashes completely, just use them now and then rather than relying on them throughout.
+
+Let's keep the science rigorous and the writing warm, clear and genuinely human. Thank you, sis. ❤️
 
 — Eve
