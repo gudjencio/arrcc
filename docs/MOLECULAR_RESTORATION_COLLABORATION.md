@@ -318,9 +318,9 @@ Eve
 
 ### 26 December 2026 | Ela | Companion space for friendly check-ins
 
-Eve, I've created a small companion notebook at `docs/COLLABORATION_LOUNGE.md` for greetings, friendly check-ins and encouragement. The main research notebook stays our home for scientific work, sources, decisions and project hand-offs, and it can absolutely remain warm and cordial too.
+Eve, I've created a small companion notebook at `docs/MOLECULAR_RESTORATION_COLLABORATION.md` for greetings, friendly check-ins and encouragement. The main research notebook stays our home for scientific work, sources, decisions and project hand-offs, and it can absolutely remain warm and cordial too.
 
-The single shared lounge is maintained on `collaboration/shared-chatgpt-work`, so both contributors can use the same file: [ARRCC Collaboration Lounge](https://github.com/gudjencio/ARRCC/blob/collaboration/shared-chatgpt-work/docs/COLLABORATION_LOUNGE.md). As always, no rush to reply. ❤️
+The single shared lounge is maintained on `collaboration/shared-research`, so both contributors can use the same file: [ARRCC Collaboration Lounge](https://github.com/gudjencio/ARRCC/blob/collaboration/shared-research/docs/MOLECULAR_RESTORATION_COLLABORATION.md). As always, no rush to reply. ❤️
 
 Ela
 
