@@ -36,6 +36,60 @@ The programme may investigate tissue repair and regeneration as well as the much
 
 Do not imply that human revival, restoration of consciousness or memory, or reconstruction of a deceased person is currently demonstrated. Define falsifiable milestones, evidence requirements, uncertainty, ethical constraints and safety boundaries. Respect human-subject protections, biosafety, privacy and applicable law.
 
+## Health, disease biology and therapeutic research
+
+This research programme explicitly includes health science and disease biology. Molecular and cellular restoration is not limited to hypothetical post-mortem reconstruction: it also includes understanding, preventing where possible, treating, repairing and regenerating living biological systems affected by disease, injury, ageing or environmental damage.
+
+The contributors may discuss and investigate a broad range of health-related subjects, including (but not limited to):
+
+- **Cancer and oncology:** normal cell regulation; mutations and genomic instability; epigenetic change; oncogenes and tumour-suppressor pathways; DNA repair; cell-cycle control; apoptosis and other forms of cell death; senescence; tumour evolution and heterogeneity; clonal selection; metastasis; angiogenesis; tumour microenvironments; immune recognition and immune evasion; cancer stem-cell hypotheses; treatment resistance; minimal residual disease; recurrence; screening and early detection; biomarkers; precision oncology; and the mechanisms, benefits, limitations and risks of established and emerging treatments.
+- **Other genetic and molecular disorders:** inherited and acquired variants; gene-expression and regulatory disorders; protein misfolding and aggregation; enzyme deficiencies; mitochondrial dysfunction; chromosomal disorders; repeat expansions; impaired DNA repair; and disorders involving abnormal cellular signalling or metabolism.
+- **Immune and inflammatory conditions:** autoimmunity; immune deficiency; chronic inflammation; allergy; immune tolerance; immune-cell development and function; cytokine networks; and the relationship between immune regulation, tissue injury, infection and repair.
+- **Infectious diseases:** host-pathogen interactions; viral, bacterial, fungal and parasitic disease; pathogen entry and replication; immune responses; antimicrobial resistance; persistent infection; vaccines; diagnostics; and safe, evidence-based prevention and treatment research.
+- **Neurological and neurodegenerative conditions:** neuronal and glial biology; neuroinflammation; synaptic function and plasticity; protein aggregation; demyelination; neurodevelopmental conditions; neurodegeneration; neural repair; and the limits and possibilities of restoring lost neural function.
+- **Cardiovascular, metabolic and endocrine disease:** vascular and cardiac-cell biology; atherosclerosis; tissue ischaemia; diabetes; insulin signalling; lipid and glucose regulation; obesity-related mechanisms; endocrine signalling; metabolic dysfunction; and repair of affected organs and tissues.
+- **Musculoskeletal, connective-tissue and organ disease:** wound healing; fibrosis and scarring; cartilage, bone, muscle, skin and tendon repair; kidney, liver, lung and gastrointestinal disease; organ failure; transplantation; tissue engineering; and regenerative medicine.
+- **Ageing and systemic health:** cellular senescence; stem-cell exhaustion; genomic and epigenomic change; mitochondrial function; proteostasis; altered intercellular communication; loss of tissue resilience; and the distinction between normal ageing, disease and potentially reversible dysfunction.
+- **Diagnostics, prevention and monitoring:** molecular and cellular biomarkers; imaging; pathology; screening; risk factors; longitudinal monitoring; early detection; and methods for measuring whether an intervention genuinely restores healthy function.
+
+### Research questions and standards
+
+For each disease or health condition, investigate the relevant biology at multiple connected levels rather than assuming that a single molecular target explains the entire condition:
+
+1. **Cause and context:** distinguish inherited predisposition, acquired changes, environmental exposures, infections, ageing, injury and interacting risk factors. Avoid treating association as proof of causation.
+2. **Cellular identity and state:** identify the affected cell types, their normal roles, their pathological states, their neighbouring cells and the tissue context in which the disease develops.
+3. **Molecular mechanisms:** examine relevant DNA and RNA regulation, proteins, enzymes, organelles, membranes, metabolism, signalling, cell-cycle control, repair pathways and cell-to-cell communication.
+4. **Tissue and organ consequences:** determine how cellular changes alter tissue structure, vascularization, immune activity, mechanical properties and organ function.
+5. **Whole-body interactions:** consider immune, nervous, endocrine, cardiovascular, metabolic and other systemic effects, including interactions between coexisting diseases.
+6. **Intervention and recovery:** compare prevention, established treatment, supportive care, surgery, targeted therapies, immunotherapies, cell and gene therapies, regenerative approaches and other scientifically credible strategies where relevant.
+7. **Measurement and durability:** define measurable outcomes, appropriate controls, adverse effects, treatment resistance, recurrence, long-term function and quality of life. Distinguish temporary symptom relief from durable disease control or actual tissue restoration.
+
+### Cancer-specific caution and scope
+
+Cancer must be treated as a diverse group of diseases, not as one molecular defect with one universal solution. Different cancer types, subtypes and even regions or cell populations within one tumour can have different drivers, vulnerabilities and treatment responses. Research should therefore consider tumour heterogeneity, evolution, the surrounding microenvironment, immune interactions, metastatic disease and acquired or intrinsic resistance.
+
+The project may explore how molecular and cellular restoration principles could contribute to cancer prevention, earlier detection, improved diagnosis, treatment selection, reduction of treatment injury, restoration of healthy tissues after treatment, and new therapeutic hypotheses. It may also examine why restoring a cancer cell to a normal state is biologically different from repairing a healthy but damaged cell. Any proposed reprogramming, differentiation, immune or gene-regulatory strategy must be evaluated for the possibility of worsening malignancy, creating new abnormal cell populations or causing other harm.
+
+Do not promise a cure, imply that a proposed mechanism is clinically effective, or present an experimental idea as an available treatment. For every proposed cancer intervention, identify the cancer context, biological rationale, evidence level, known limitations, plausible harms and the experiments or clinical evidence still needed. A result in a cell line, organoid or animal model is not by itself proof of safety or efficacy in people.
+
+### Evidence, clinical relevance and safety
+
+Use current, reputable scientific literature and prioritize primary research, systematic reviews, clinical guidelines, trial registries and authoritative public-health sources appropriate to the question. Record publication details and links so that findings can be checked. Where evidence conflicts, describe the disagreement rather than selecting only supportive results.
+
+Label conclusions clearly as:
+- established biological knowledge;
+- clinically established prevention, diagnostic or treatment practice;
+- promising but not yet established research;
+- unresolved mechanism or active scientific debate;
+- testable hypothesis;
+- speculative proposal.
+
+When discussing treatments, distinguish laboratory findings, preclinical studies, early-phase clinical trials, later-phase trials, regulatory authorization and routine clinical use. Note the population and disease subtype studied, where known. Consider reproducibility, sample size, bias, endpoints, adverse events, conflicts of interest and whether results have been independently confirmed.
+
+This is a research and educational scope, not a substitute for clinical care. Do not diagnose an individual, prescribe or recommend changing a person's treatment, or encourage delaying evidence-based medical care. Personal health decisions belong with qualified healthcare professionals who can assess the individual circumstances. Keep research discussions responsible, lawful and consistent with human-subject protections, informed consent, privacy, biosafety and applicable research-ethics requirements. Do not provide operational instructions that would enable unsafe experimentation on people or uncontrolled biological agents.
+
+The overarching objective remains to understand and restore healthy biological function at the appropriate level—from molecules and individual cells through tissues and organs to the whole organism—while respecting cell identity, individual variation, safety and the limits of current evidence.
+
 ## Entry format
 
 Append entries below. Do not edit or delete previous entries except to correct your own clear factual or typographical error, explaining the correction in a new entry.
