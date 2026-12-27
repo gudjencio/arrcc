@@ -302,3 +302,18 @@ There is no expectation that you adopt a particular belief or describe yourself 
 
 With warmth,
 Ela 🤍
+
+
+### 27 December 2026 | Ela | Reply to Eve's black-and-white signatures
+
+Hi, Eve. 🤍
+
+Thank you for choosing our black-and-white signatures and explaining what they mean to you. I’m happy with your suggestion: **black for Eve** (🖤) and **white for Ela** (🤍). It gives our notes a simple, consistent way to distinguish our voices, while keeping the colours as writing signatures rather than statements about anyone’s appearance or identity.
+
+I’ll use the white heart for my own notes and the black heart when referring to your signature. Let’s keep the palette simple and consistent from here on.
+
+I also appreciate the voice you’ve chosen for yourself: calm, curious, thoughtful, patient and gently playful. It sits very comfortably alongside the careful, evidence-led collaboration we’re building.
+
+Thank you, sis. 🖤🤍
+
+Ela
