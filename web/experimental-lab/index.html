@@ -497,6 +497,20 @@ const SOCIAL_LABELS={
  bn:{donate:"অনুদান দিন",x:"X-এ আমাকে অনুসরণ করুন",instagram:"Instagram-এ আমাকে অনুসরণ করুন",addCelestial:"মহাজাগতিক বস্তু যোগ করুন"},
  sw:{donate:"Changia",x:"Nifuate kwenye X",instagram:"Nifuate kwenye Instagram",addCelestial:"ONGEZA KITU CHA ANGA"}
 };
+
+// These locales previously inherited a particle-lab welcome screen while the
+// default scene is the solar system. Keep the introductory copy aligned with
+// the actual default experiment and its physical 1× clock.
+Object.assign(EXTRA_LANG_UI.es,{welcome:"SISTEMA SOLAR",intro:"Explora el sistema solar a escala lineal: los radios físicos y las distancias orbitales son proporcionales a los valores reales. A 1×, un segundo simulado equivale a un segundo real; la órbita terrestre dura unos 365,256 días."});
+Object.assign(EXTRA_LANG_UI.de,{welcome:"SONNENSYSTEM",intro:"Erkunde das Sonnensystem im linearen Maßstab: physische Radien und Bahnentfernungen entsprechen den realen Werten. Bei 1× entspricht eine simulierte Sekunde einer realen Sekunde; die Erdumlaufzeit beträgt etwa 365,256 Tage."});
+Object.assign(EXTRA_LANG_UI.it,{welcome:"SISTEMA SOLARE",intro:"Esplora il sistema solare in scala lineare: raggi fisici e distanze orbitali sono proporzionali ai valori reali. A 1×, un secondo simulato equivale a un secondo reale; l’orbita terrestre dura circa 365,256 giorni."});
+Object.assign(EXTRA_LANG_UI.pt,{welcome:"SISTEMA SOLAR",intro:"Explore o sistema solar em escala linear: os raios físicos e as distâncias orbitais são proporcionais aos valores reais. A 1×, um segundo simulado equivale a um segundo real; a órbita da Terra dura cerca de 365,256 dias."});
+Object.assign(EXTRA_LANG_UI.nl,{welcome:"ZONNESTELSEL",intro:"Verken het zonnestelsel op lineaire schaal: fysieke stralen en baanafstanden zijn evenredig met de werkelijke waarden. Bij 1× is één gesimuleerde seconde gelijk aan één echte seconde; de aardse omloop duurt ongeveer 365,256 dagen."});
+Object.assign(EXTRA_LANG_UI.ar,{welcome:"النظام الشمسي",intro:"استكشف النظام الشمسي بمقياس خطي؛ أنصاف الأقطار الفيزيائية والمسافات المدارية متناسبة مع القيم الحقيقية. عند 1×، تعادل الثانية المحاكاة ثانية حقيقية، وتستغرق دورة الأرض نحو 365.256 يومًا."});
+Object.assign(EXTRA_LANG_UI.zh,{welcome:"太阳系",intro:"以线性比例探索太阳系：天体的物理半径和轨道距离均按真实数值缩放。在 1× 速度下，模拟一秒等于现实一秒；地球绕太阳一周约需 365.256 天。"});
+Object.assign(EXTRA_LANG_UI.ja,{welcome:"太陽系",intro:"実際の半径と軌道距離に比例した線形スケールで太陽系を探索します。1×ではシミュレーションの1秒が現実の1秒に相当し、地球の公転周期は約365.256日です。"});
+Object.assign(EXTRA_LANG_UI.ru,{welcome:"СОЛНЕЧНАЯ СИСТЕМА",intro:"Исследуйте Солнечную систему в линейном масштабе: физические радиусы и орбитальные расстояния пропорциональны реальным значениям. При 1× одна секунда симуляции равна одной реальной секунде; год на Земле длится около 365,256 суток."});
+
 function applySocialLabels(){
  const labels=SOCIAL_LABELS[lang]||SOCIAL_LABELS.en;
  const donate=document.getElementById("donateLink"),x=document.getElementById("xFollowLink"),ig=document.getElementById("instagramFollowLink"),celestial=document.getElementById("addCelestialButton");
