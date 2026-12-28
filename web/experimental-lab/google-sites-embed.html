@@ -484,7 +484,7 @@ ja:{subtitle:"素粒子物理学研究室",particles:"粒子数",time:"シミュ
 ru:{subtitle:"ЛАБОРАТОРИЯ ФИЗИКИ ЧАСТИЦ",particles:"ЧАСТИЦЫ",time:"ВРЕМЯ МОДЕЛИРОВАНИЯ",expansion:"МАСШТАБ ПРОСТРАНСТВА",state:"СОСТОЯНИЕ",paused:"ПАУЗА",running:"РАБОТАЕТ",hudMode:"ТРЁХМЕРНОЕ ПРОСТРАНСТВО-ВРЕМЯ",light:"СКОРОСТЬ СВЕТА",space:"МАСШТАБ ПРОСТРАНСТВА",controls:"ПЕРЕТАСКИВАЙТЕ ДЛЯ ПОВОРОТА · КОЛЕСО ДЛЯ МАСШТАБА",welcome:"ЛАБОРАТОРИЯ ЧАСТИЦ",intro:"Упрощённая 3D-среда: фотоны движутся со скоростью c, массивные частицы остаются ниже c. Это учебная визуальная модель, а не точная симуляция квантовых полей.",start:"НАЧАТЬ ЭКСПЕРИМЕНТ",add:"ДОБАВИТЬ ЧАСТИЦУ",pause:"ПАУЗА",resume:"ПРОДОЛЖИТЬ",reset:"СБРОС",expOn:"РАСШИРЕНИЕ: ВКЛ",expOff:"РАСШИРЕНИЕ: ВЫКЛ",speed:"ВЫБРАННАЯ СКОРОСТЬ",energy:"ВЫБРАННАЯ ЭНЕРГИЯ",force:"СУММАРНАЯ СИЛА",arena:"РАЗМЕР АРЕНЫ",ready:"ГОТОВО · ВЫБЕРИТЕ ЧАСТИЦУ",note:"Примечание: c — точное значение. Массы и энергии покоя приведены по справочным значениям. Взаимодействия упрощены; кварки и глюоны показаны схематично, конфайнмент КХД не моделируется.",added:"ЧАСТИЦА ДОБАВЛЕНА",resetDone:"ЭКСПЕРИМЕНТ СБРОШЕН",expansionOn:"КОСМИЧЕСКОЕ РАСШИРЕНИЕ ВКЛЮЧЕНО",expansionOff:"КОСМИЧЕСКОЕ РАСШИРЕНИЕ ВЫКЛЮЧЕНО",noThree:"Не удалось загрузить 3D-движок. Проверьте соединение с CDN Three.js."}
 };
 
-const langs=[...(navigator.languages||[]),navigator.language||"fr"];
+const langs=["fr"]; // French is the reliable default; the language selector remains available.
 // The browser locale is authoritative on every load. A stale preference from an
 // earlier version must never force English into a French browser session.
 let lang=langs.map(x=>String(x).toLowerCase().split("-")[0]).find(x=>translations[x])||"fr";
@@ -1045,6 +1045,15 @@ function updateCamera(){
  const offset=new THREE.Vector3(d*Math.sin(cameraPhi)*Math.cos(cameraTheta),d*Math.cos(cameraPhi),d*Math.sin(cameraPhi)*Math.sin(cameraTheta));
  camera.position.copy(cameraFocusCurrent).add(offset);
  camera.lookAt(cameraFocusCurrent);
+ // Dynamic clipping preserves depth-buffer precision from planetary to cosmic scales.
+ const nextNear=Math.max(1e-12,d*1e-4);
+ const nextFar=Math.max(d*100,nextNear*1e6);
+ if(Math.abs(camera.near-nextNear)>camera.near*1e-3 ||
+    Math.abs(camera.far-nextFar)>camera.far*1e-3){
+  camera.near=nextNear;
+  camera.far=nextFar;
+  camera.updateProjectionMatrix();
+ }
  updateDeepSpaceLOD();
 }
 function saveCameraView(){
