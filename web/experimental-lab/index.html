@@ -420,6 +420,16 @@ Object.assign(EXTRA_TEXT.en,{
 Object.assign(EXTRA_TEXT.fr,{
  placementHint:"Placement : cliquez ou touchez l’emplacement souhaité dans la scène.",objectSelected:"OBJET SÉLECTIONNÉ",blackHoleSelectedStatus:"TROU NOIR SÉLECTIONNÉ",particleSelectedStatus:"PARTICULE SÉLECTIONNÉE",massPositive:"La masse doit être positive.",spinRange:"La rotation doit être comprise entre 0 et 0,998.",blackHoleUpdated:"Masse du trou noir mise à jour",invalidParticleProperties:"Propriétés de particule invalides.",safeOrbitPosition:"POSITION AJUSTÉE POUR UNE ORBITE SÛRE",stellarDisruption:"DÉSINTÉGRATION STELLAIRE",catastrophicFragmentation:"FRAGMENTATION CATASTROPHIQUE",stellarAccretion:"DÉSINTÉGRATION STELLAIRE",accretion:"ACCRÉTION",absorbedByBlackHole:"absorbé par le trou noir",residualParticlesCleared:"PARTICULES RÉSIDUELLES SUPPRIMÉES",seedApplied:"Graine {seed} appliquée. La scène initiale a été réinitialisée.",recordExported:"Rapport d’expérience exporté · graine {seed} · {particles} particules · {bodies} corps célestes.",cosmicSolarInfo:"ARRCC · GRAVITÉ À N CORPS · ÉROSION D’IMPACT · FRAGMENTATION · ACCRÉTION",cosmicBlackHoleInfo:"ÉCHELLE DE TROU NOIR · particules agrégées en champs thermiques et radiatifs",cosmicMicroInfo:"ÉCHELLE MICROSCOPIQUE · particules individuelles visibles",radiationFieldInfo:"MATIÈRE AGRÉGÉE · {particles} particules · {photons} photons · température locale maximale estimée : {temperature} K"
 });
+Object.assign(EXTRA_TEXT.en,{
+ cancelPlacement:"CANCEL PLACEMENT",particleType:"Particle type",blackHoleType:"Black-hole type",celestialType:"Celestial body",experimentSeedAria:"Experiment random seed",hubbleFlowLabel:"HUBBLE RECESSION AT GRID EDGE",
+ fourDOn:"4D SPACETIME: ON",fourDOff:"4D SPACETIME: OFF",timeArrowsOn:"TIME ARROWS: ON",timeArrowsOff:"TIME ARROWS: OFF",
+ bhUltraMicro:"Ultra-microscopic · 10⁸ kg",bhMicro:"Micro / primordial · 10¹² kg",bhPrimordial:"Primordial · 10²² kg",bhIntermediate:"Intermediate · 10²⁶ kg",bhStellar:"Stellar · 10³⁰ kg",bhKerr:"Rotating Kerr · 10³⁰ kg",bhSupermassive:"Supermassive · ~4.3 million M☉",bhUltramassive:"Ultramassive · ~6.5 billion M☉"
+});
+Object.assign(EXTRA_TEXT.fr,{
+ cancelPlacement:"ANNULER LE PLACEMENT",particleType:"Type de particule",blackHoleType:"Type de trou noir",celestialType:"Corps céleste",experimentSeedAria:"Graine aléatoire de l’expérience",hubbleFlowLabel:"RÉCESSION DE HUBBLE AU BORD DE LA GRILLE",
+ fourDOn:"ESPACE-TEMPS 4D : ACTIF",fourDOff:"ESPACE-TEMPS 4D : INACTIF",timeArrowsOn:"FLÈCHES TEMPORELLES : OUI",timeArrowsOff:"FLÈCHES TEMPORELLES : NON",
+ bhUltraMicro:"Ultra-microscopique · 10⁸ kg",bhMicro:"Micro / primordial · 10¹² kg",bhPrimordial:"Primordial · 10²² kg",bhIntermediate:"Masse intermédiaire · 10²⁶ kg",bhStellar:"Masse stellaire · 10³⁰ kg",bhKerr:"Kerr rotatif · 10³⁰ kg",bhSupermassive:"Supermassif · ~4,3 millions M☉",bhUltramassive:"Ultramassif · ~6,5 milliards M☉"
+});
 const LANGUAGE_NAMES={
  en:"English",fr:"Français",es:"Español",de:"Deutsch",it:"Italiano",pt:"Português",nl:"Nederlands",ar:"العربية",zh:"中文",ja:"日本語",ru:"Русский",
  ko:"한국어",hi:"हिन्दी",tr:"Türkçe",pl:"Polski",sv:"Svenska",da:"Dansk",no:"Norsk",fi:"Suomi",el:"Ελληνικά",he:"עברית",id:"Bahasa Indonesia",ms:"Bahasa Melayu",th:"ไทย",vi:"Tiếng Việt",uk:"Українська",cs:"Čeština",ro:"Română",hu:"Magyar",bn:"বাংলা",sw:"Kiswahili"
@@ -528,7 +538,7 @@ const PARTICLE_NAMES={
 };
 function particleName(type){return (PARTICLE_NAMES[lang]||PARTICLE_NAMES.en)[type]||SPECIES[type].name}
 function applyTranslations(){
- const map={normalTimeButton:"normalTime",blackHoleButton:"blackHole",subtitle:"subtitle",particlesLabel:"particles",timeLabel:"time",expansionLabel:"expansion",stateLabel:"state",hudMode:"hudMode",hudCLabel:"light",hudScaleLabel:"space",hudControls:"controls",welcomeTitle:"welcome",welcomeText:"intro",startButton:"start",addButton:"add",pauseButton:"pause",resetButton:"reset",readoutSpeedLabel:"speed",readoutEnergyLabel:"energy",readoutForceLabel:"force",readoutDistanceLabel:"arena",scienceNote:"note",experimentSeedLabel:"experimentSeed",applySeedButton:"applySeedReset",exportRunButton:"exportRecord",objectListLabel:"objectList",arrccMolecularTitle:"molecularTitle",arrccMolecularIntro:"molecularIntro",placeMolecularZoneButton:"placeZone",loadMolecularDemoButton:"loadDemoZones",runMolecularRepairButton:"simulateRestoration",clearMolecularZonesButton:"clearZones",activeZonesLabel:"activeZones",atomEntitiesLabel:"atomEntities",molecularStateLabel:"modelState",molecularLimitTitle:"scientificLimit",molecularLimitText:"scientificLimitText"};
+ const map={normalTimeButton:"normalTime",blackHoleButton:"blackHole",subtitle:"subtitle",particlesLabel:"particles",timeLabel:"time",expansionLabel:"expansion",stateLabel:"state",hudMode:"hudMode",hudCLabel:"light",hudScaleLabel:"space",hudControls:"controls",welcomeTitle:"welcome",welcomeText:"intro",startButton:"start",addButton:"add",pauseButton:"pause",resetButton:"reset",readoutSpeedLabel:"speed",readoutEnergyLabel:"energy",readoutForceLabel:"force",readoutDistanceLabel:"arena",scienceNote:"note",cancelPlacementButton:"cancelPlacement",hubbleFlowLabel:"hubbleFlowLabel",experimentSeedLabel:"experimentSeed",applySeedButton:"applySeedReset",exportRunButton:"exportRecord",objectListLabel:"objectList",arrccMolecularTitle:"molecularTitle",arrccMolecularIntro:"molecularIntro",placeMolecularZoneButton:"placeZone",loadMolecularDemoButton:"loadDemoZones",runMolecularRepairButton:"simulateRestoration",clearMolecularZonesButton:"clearZones",activeZonesLabel:"activeZones",atomEntitiesLabel:"atomEntities",molecularStateLabel:"modelState",molecularLimitTitle:"scientificLimit",molecularLimitText:"scientificLimitText"};
  Object.keys(map).forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=tr(map[id])});
  const cameraLabels={cameraBackButton:"cameraBack",solarSystemViewButton:"showSolarSystem",zoomInButton:"zoomIn",zoomOutButton:"zoomOut",zoomResetButton:"resetZoom"};
  Object.entries(cameraLabels).forEach(([id,key])=>{const el=document.getElementById(id);if(el){el.title=tr(key);el.setAttribute("aria-label",tr(key));}});
@@ -539,7 +549,7 @@ function applyTranslations(){
  const previous=select.value||"photon",previousEdit=editSelect.value||"photon";
  for(const node of [select,editSelect]){node.innerHTML="";for(const [key,spec] of Object.entries(SPECIES)){const option=document.createElement("option");option.value=key;option.textContent=particleName(key)+" ("+spec.symbol+")";node.appendChild(option)}}
  select.value=SPECIES[previous]?previous:"photon";editSelect.value=SPECIES[previousEdit]?previousEdit:"photon";
- select.setAttribute("aria-label",particleName("photon"));
+ select.setAttribute("aria-label",tr("particleType"));document.getElementById("blackHoleType").setAttribute("aria-label",tr("blackHoleType"));document.getElementById("celestialType").setAttribute("aria-label",tr("celestialType"));document.getElementById("experimentSeed").setAttribute("aria-label",tr("experimentSeedAria"));
  const celestialSelect=document.getElementById("celestialType");
  if(celestialSelect){
   const previousCelestial=celestialSelect.value;
@@ -564,13 +574,13 @@ function applyTranslations(){
   if(CELESTIAL_CATALOG[previousCelestial])celestialSelect.value=previousCelestial;
  }
  const bhSelect=document.getElementById("blackHoleType");
- const bhLabels=lang==="fr"?{ultraMicro:"Ultra-microscopique · 10⁸ kg",micro:"Micro / primordial · 10¹² kg",primordial:"Primordial · 10²² kg",intermediate:"Masse intermédiaire · 10²⁶ kg",stellar:"Masse stellaire · 10³⁰ kg",kerr:"Kerr rotatif · 10³⁰ kg",supermassive:"Supermassif · ~4,3 millions M☉",ultramassive:"Ultramassif · ~6,5 milliards M☉"}:null;
- for(const option of bhSelect.options){if(bhLabels&&bhLabels[option.value])option.textContent=bhLabels[option.value]}
+ const bhKeys={ultraMicro:"bhUltraMicro",micro:"bhMicro",primordial:"bhPrimordial",intermediate:"bhIntermediate",stellar:"bhStellar",kerr:"bhKerr",supermassive:"bhSupermassive",ultramassive:"bhUltramassive"};
+ for(const option of bhSelect.options){if(bhKeys[option.value])option.textContent=tr(bhKeys[option.value])}
  document.getElementById("status").textContent=tr("ready");
- const fourD=document.getElementById("fourDButton");if(fourD)fourD.textContent=lang==="fr"?(spacetime4DMode?"ESPACE-TEMPS 4D : ACTIF":"ESPACE-TEMPS 4D : INACTIF"):(lang==="ja"?(spacetime4DMode?"4D時空：オン":"4D時空：オフ"):(spacetime4DMode?"4D SPACETIME: ON":"4D SPACETIME: OFF"));
- const arrows=document.getElementById("timeArrowsButton");if(arrows)arrows.textContent=lang==="fr"?"FLÈCHES TEMPORELLES : "+(timeArrowsVisible?"OUI":"NON"):(lang==="ja"?"時間矢印："+(timeArrowsVisible?"オン":"オフ"):"TIME ARROWS: "+(timeArrowsVisible?"ON":"OFF"));
+ const fourD=document.getElementById("fourDButton");if(fourD)fourD.textContent=tr(spacetime4DMode?"fourDOn":"fourDOff");
+ const arrows=document.getElementById("timeArrowsButton");if(arrows)arrows.textContent=tr(timeArrowsVisible?"timeArrowsOn":"timeArrowsOff");
  const expand=document.getElementById("expandButton");if(expand)expand.textContent=tr(expansionEnabled?"expOn":"expOff");
- const languageLabel=document.getElementById("languageLabel");if(languageLabel)languageLabel.textContent=({fr:"LANGUE",en:"LANGUAGE",es:"IDIOMA",de:"SPRACHE",it:"LINGUA",pt:"IDIOMA",ja:"言語",zh:"语言",ar:"اللغة"})[lang]||"LANGUAGE";
+ const languageLabel=document.getElementById("languageLabel");if(languageLabel)languageLabel.textContent=tr("language");
  applySocialLabels();
  updateStateText();
 }
