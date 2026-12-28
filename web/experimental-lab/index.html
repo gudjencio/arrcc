@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-experiment="solar-system">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -206,6 +206,8 @@ select,.field{background:#080808;border:1px solid #303030;color:#ddd;border-radi
 </div>
 
 
+<script src="./engine/lab-runtime.js"></script>
+<script src="./experiments/solar-system.js"></script>
 <script>
 "use strict";
 
@@ -3591,21 +3593,30 @@ function showLabStartupError(error){
  if(status)status.textContent=message;
 }
 function startLab(){
- try{
-  init3D();
-  // One shared laboratory shell hosts the selected experiment; the default experiment is the Solar System.
-  seedExperiment(experimentSeed);
-  const seedInput=document.getElementById("experimentSeed");if(seedInput)seedInput.value=String(experimentSeed);
-  initializeDefaultSolarSystem();
-  refreshObjectList();
-  updateVultaZoneUI();
-  running=false;updateStateText();updateParticleCount();updateSelectedReadout();
-  document.getElementById("fourDButton").textContent=fourDButtonText();
-  updateTimeArrowsButton();document.getElementById("pauseButton").disabled=true;
-  updateCosmicEpochLabel();
-  const hubbleLabel=document.getElementById("hubbleFlowLabel");if(hubbleLabel)hubbleLabel.textContent=tr("hubbleFlowLabel");
-  animate(0);
- }catch(err){showLabStartupError(err)}
+ const runtime=window.ARRCCLabRuntime;
+ if(!runtime){showLabStartupError(new Error("Shared laboratory runtime failed to load."));return;}
+ runtime.start({
+  experimentId:document.documentElement.dataset.experiment||"solar-system",
+  initializeEngine:init3D,
+  api:{
+   experimentSeed,
+   seedExperiment,
+   setSeedInput(value){const input=document.getElementById("experimentSeed");if(input)input.value=String(value);},
+   initializeSolarSystem:initializeDefaultSolarSystem,
+   refreshObjectList,
+   updateMolecularWorkspace:updateVultaZoneUI,
+   prepareInterface(){
+    running=false;updateStateText();updateParticleCount();updateSelectedReadout();
+    document.getElementById("fourDButton").textContent=fourDButtonText();
+    updateTimeArrowsButton();document.getElementById("pauseButton").disabled=true;
+    updateCosmicEpochLabel();
+    const hubbleLabel=document.getElementById("hubbleFlowLabel");
+    if(hubbleLabel)hubbleLabel.textContent=tr("hubbleFlowLabel");
+   }
+  },
+  startRenderLoop:()=>animate(0),
+  onError:showLabStartupError
+ }).catch(()=>{});
 }
 function loadThreeLibrary(){
  if(window.THREE)return Promise.resolve();
