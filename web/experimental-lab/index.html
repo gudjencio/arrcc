@@ -1940,6 +1940,9 @@ function addCelestialObject(position=null,options={}){
  }
 }
 
+// Only bodies belonging to the Solar System are seeded by default.
+// Exoplanets remain available in the catalogue, but must not be silently placed
+// around the Sun as though Proxima, TRAPPIST-1, Kepler-22 and 51 Pegasi were here.
 const DEFAULT_SOLAR_SYSTEM=[
  "sun","mercury","venus","earth","moon","mars","phobos","deimos","ceres","vesta","pallas","juno","hygiea","psyche","eros","bennu","itokawa","jupiter","io","europa","ganymede","callisto","saturn","enceladus","rhea","titan","iapetus","uranus","miranda","ariel","umbriel","titania","oberon","neptune","triton","nereid","pluto","charon","haumea","makemake","quaoar","salacia","orcus","eris","gonggong","halley","ceresComet"
 ];
