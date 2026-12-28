@@ -1571,12 +1571,12 @@ function refreshObjectList(){
  const select=document.getElementById("objectList");if(!select)return;
  const current=selectedParticle?'p:'+selectedParticle.id:selectedBlackHole?'b:'+selectedBlackHole.id:selectedCosmicObject?'c:'+selectedCosmicObject.id:select.value;
  const entries=[];
- for(const p of particles)entries.push({value:'p:'+p.id,label:'PARTICULE · '+particleName(p.type)+' · '+p.id.slice(0,7)});
- for(const bh of blackHoles)entries.push({value:'b:'+bh.id,label:'TROU NOIR · '+bh.mass.toExponential(2)+' kg · '+bh.id.slice(0,7)});
- for(const o of cosmicObjects){const dKm=(o.radius*2/1000).toLocaleString(lang==='fr'?'fr-FR':'en-US',{maximumFractionDigits:0});const satelliteOrbit=SATELLITE_ORBITS[o.key];const orbit=satelliteOrbit?' · '+(satelliteOrbit.radius/1000).toLocaleString(lang==='fr'?'fr-FR':'en-US',{maximumFractionDigits:0})+' km / '+(CELESTIAL_CATALOG[satelliteOrbit.parent]?.name||satelliteOrbit.parent):o.orbitAU?' · '+o.orbitAU+(lang==='fr'?' UA':' AU'):'';entries.push({value:'c:'+o.id,label:'ASTRE · '+o.name+' · Ø '+dKm+' km'+orbit});}
+ for(const p of particles)entries.push({value:'p:'+p.id,label:tr('objectParticle')+' · '+particleName(p.type)+' · '+p.id.slice(0,7)});
+ for(const bh of blackHoles)entries.push({value:'b:'+bh.id,label:tr('objectBlackHole')+' · '+bh.mass.toExponential(2)+' kg · '+bh.id.slice(0,7)});
+ for(const o of cosmicObjects){const dKm=(o.radius*2/1000).toLocaleString(lang==='fr'?'fr-FR':'en-US',{maximumFractionDigits:0});const satelliteOrbit=SATELLITE_ORBITS[o.key];const orbit=satelliteOrbit?' · '+(satelliteOrbit.radius/1000).toLocaleString(lang==='fr'?'fr-FR':'en-US',{maximumFractionDigits:0})+' km / '+(CELESTIAL_CATALOG[satelliteOrbit.parent]?.name||satelliteOrbit.parent):o.orbitAU?' · '+o.orbitAU+(lang==='fr'?' UA':' AU'):'';entries.push({value:'c:'+o.id,label:tr('objectCelestial')+' · '+o.name+' · Ø '+dKm+' km'+orbit});}
  const signature=entries.map(e=>e.value+':'+e.label).join('|');
  if(select.dataset.signature!==signature){
-  select.replaceChildren();const empty=document.createElement('option');empty.value='';empty.textContent=lang==='fr'?'Choisir un objet déjà là…':'Choose an existing object…';select.appendChild(empty);
+  select.replaceChildren();const empty=document.createElement('option');empty.value='';empty.textContent=tr("objectListEmpty");select.appendChild(empty);
   for(const entry of entries){const option=document.createElement('option');option.value=entry.value;option.textContent=entry.label;select.appendChild(option);}
   select.dataset.signature=signature;
  }
@@ -3304,7 +3304,7 @@ function createVultaZone(worldPosition,label){
   const frame=new THREE.Group();frame.name=id+" world-anchored local frame";frame.position.copy(worldPosition);
   // Local coordinates remain attached to this frame; camera orbit/zoom never rewrites them.
   const axes=new THREE.AxesHelper(.34);axes.material.depthTest=false;axes.renderOrder=5;frame.add(axes);
-  const zoneData={id,label:label||"Zone moléculaire",frame,atoms:[],bonds:[],reference:[],damaged:false,repairProgress:1,repairing:false};
+  const zoneData={id,label:label||tr("molecularZone"),frame,atoms:[],bonds:[],reference:[],damaged:false,repairProgress:1,repairing:false};
   const atomRoot=new THREE.Group();frame.add(atomRoot);
   ARRCC_DEMO_FRAGMENT.atoms.forEach((a,index)=>{
     const ref=new THREE.Vector3(...a.p);
@@ -3344,26 +3344,26 @@ function updateVultaBonds(zone){
 }
 function startMolecularZonePlacement(){
   beginPlacement("molecularZone","fragment");
-  setStatus("ARRCC · cliquez dans la scène pour ancrer une nouvelle zone moléculaire.");
+  setStatus(tr("placeZoneStatus"));
 }
 function addDemoMolecularZones(){
   if(arrccZones.length)clearMolecularZones();
-  createVultaZone(new THREE.Vector3(-.62,.05,0),"Zone A · région 01");
-  createVultaZone(new THREE.Vector3(.62,-.05,0),"Zone B · région 02");
+  createVultaZone(new THREE.Vector3(-.62,.05,0),tr("zoneA"));
+  createVultaZone(new THREE.Vector3(.62,-.05,0),tr("zoneB"));
   cameraFocusTarget.set(0,0,0);cameraDistance=3.1;
-  document.getElementById("arrccMolecularStatus").textContent="2 ZONES ENDOMMAGÉES";
-  setStatus("ARRCC · deux zones de démonstration créées dans le repère monde.");
+  document.getElementById("arrccMolecularStatus").textContent=tr("zonesDamaged");
+  setStatus(tr("demoZonesCreated"));
 }
 function runMolecularReconstruction(){
-  if(!arrccZones.length){setStatus("ARRCC · aucune zone à reconstruire.");return;}
+  if(!arrccZones.length){setStatus(tr("noZonesToRestore"));return;}
   let count=0;
   for(const zone of arrccZones){
     if(!zone.damaged)continue;
     zone.startPositions=zone.atoms.map(a=>a.position.clone());
     zone.repairProgress=0;zone.repairing=true;count++;
   }
-  document.getElementById("arrccMolecularStatus").textContent=count?"RESTAURATION SIMULÉE":"AUCUN DOMMAGE";
-  setStatus(count+" zone(s) · restauration géométrique lancée (modèle pédagogique).");
+  document.getElementById("arrccMolecularStatus").textContent=count?tr("restorationSimulated"):tr("noDamage");
+  setStatus(tr("zoneRestorationStarted").replace("{count}",String(count)));
 }
 function animateVultaMolecularReconstruction(dt){
   let active=false;
@@ -3381,7 +3381,7 @@ function animateVultaMolecularReconstruction(dt){
   if(active)updateVultaZoneUI();
   if(arrccZones.length&&arrccZones.every(z=>!z.damaged&&!z.repairing)){
     const status=document.getElementById("arrccMolecularStatus");
-    if(status)status.textContent="STRUCTURES DE RÉFÉRENCE RESTAURÉES";
+    if(status)status.textContent=tr("referenceRestored");
   }
 }
 function clearMolecularZones(){
@@ -3392,7 +3392,7 @@ function clearMolecularZones(){
     }
   }
   arrccZones=[];updateVultaZoneUI();
-  const status=document.getElementById("arrccMolecularStatus");if(status)status.textContent="EN ATTENTE";
+  const status=document.getElementById("arrccMolecularStatus");if(status)status.textContent=tr("pending");
 }
 function updateVultaZoneUI(){
   const zoneCount=document.getElementById("arrccZoneCount"),atomCount=document.getElementById("arrccAtomCount"),list=document.getElementById("arrccZoneList");
@@ -3403,8 +3403,8 @@ function updateVultaZoneUI(){
   arrccZones.forEach((z)=>{
     const card=document.createElement("div");card.className="arrccZone";
     const title=document.createElement("strong");title.textContent=z.label+" · "+z.id;
-    const state=document.createElement("small");state.textContent=z.repairing?"Restauration géométrique en cours":z.damaged?"Structure perturbée":"Géométrie de référence";
-    const pos=document.createElement("small");pos.textContent="Repère monde : "+z.frame.position.toArray().map(v=>v.toFixed(3)).join(", ");
+    const state=document.createElement("small");state.textContent=z.repairing?tr("geometricRepairing"):z.damaged?tr("perturbedStructure"):tr("referenceGeometry");
+    const pos=document.createElement("small");pos.textContent=tr("worldCoordinates")+" : "+z.frame.position.toArray().map(v=>v.toFixed(3)).join(", ");
     card.append(title,state,pos);list.appendChild(card);
   });
 }
