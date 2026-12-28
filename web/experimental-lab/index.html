@@ -414,6 +414,12 @@ Object.assign(EXTRA_TEXT.fr,{
  cameraBack:"Revenir à la vue précédente",showSolarSystem:"Afficher le système solaire",zoomIn:"Zoomer",zoomOut:"Dézoomer",resetZoom:"Réinitialiser le zoom",canvasLabel:"Scène 3D interactive du laboratoire ARRCC",cameraControls:"Commandes de caméra",language:"LANGUE",
  placeZoneStatus:"ARRCC · Cliquez dans la scène pour ancrer une nouvelle zone moléculaire.",zoneA:"Zone A · région 01",zoneB:"Zone B · région 02",zonesDamaged:"2 ZONES ENDOMMAGÉES",demoZonesCreated:"ARRCC · Deux zones de démonstration créées dans le repère monde.",noZonesToRestore:"ARRCC · Aucune zone à restaurer.",restorationSimulated:"RESTAURATION SIMULÉE",noDamage:"AUCUN DOMMAGE",zoneRestorationStarted:"{count} zone(s) · restauration géométrique lancée (modèle pédagogique).",pending:"EN ATTENTE",geometricRepairing:"Restauration géométrique en cours",perturbedStructure:"Structure perturbée",referenceGeometry:"Géométrie de référence",worldCoordinates:"Repère monde",referenceRestored:"STRUCTURES DE RÉFÉRENCE RESTAURÉES",molecularZone:"Zone moléculaire"
 });
+Object.assign(EXTRA_TEXT.en,{
+ placementHint:"Placement: click or tap the desired position in the scene.",objectSelected:"OBJECT SELECTED",blackHoleSelectedStatus:"BLACK HOLE SELECTED",particleSelectedStatus:"PARTICLE SELECTED",massPositive:"Mass must be positive.",spinRange:"Spin must be between 0 and 0.998.",blackHoleUpdated:"Black-hole mass updated",invalidParticleProperties:"Invalid particle properties.",safeOrbitPosition:"POSITION ADJUSTED TO A SAFE ORBIT",stellarDisruption:"STELLAR DISRUPTION",catastrophicFragmentation:"CATASTROPHIC FRAGMENTATION",stellarAccretion:"STELLAR DISRUPTION",accretion:"ACCRETION",absorbedByBlackHole:"absorbed by black hole",residualParticlesCleared:"RESIDUAL PARTICLES CLEARED",seedApplied:"Seed {seed} applied. The initial scene has been reset.",recordExported:"Experiment record exported · seed {seed} · {particles} particles · {bodies} celestial bodies.",cosmicSolarInfo:"ARRCC · N-BODY GRAVITY · IMPACT EROSION · FRAGMENTATION · ACCRETION",cosmicBlackHoleInfo:"BLACK-HOLE SCALE · particles aggregated into thermal/radiative fields",cosmicMicroInfo:"MICROSCOPIC SCALE · individual particles visible",radiationFieldInfo:"AGGREGATED MATTER · {particles} particles · {photons} photons · estimated peak local T {temperature} K"
+});
+Object.assign(EXTRA_TEXT.fr,{
+ placementHint:"Placement : cliquez ou touchez l’emplacement souhaité dans la scène.",objectSelected:"OBJET SÉLECTIONNÉ",blackHoleSelectedStatus:"TROU NOIR SÉLECTIONNÉ",particleSelectedStatus:"PARTICULE SÉLECTIONNÉE",massPositive:"La masse doit être positive.",spinRange:"La rotation doit être comprise entre 0 et 0,998.",blackHoleUpdated:"Masse du trou noir mise à jour",invalidParticleProperties:"Propriétés de particule invalides.",safeOrbitPosition:"POSITION AJUSTÉE POUR UNE ORBITE SÛRE",stellarDisruption:"DÉSINTÉGRATION STELLAIRE",catastrophicFragmentation:"FRAGMENTATION CATASTROPHIQUE",stellarAccretion:"DÉSINTÉGRATION STELLAIRE",accretion:"ACCRÉTION",absorbedByBlackHole:"absorbé par le trou noir",residualParticlesCleared:"PARTICULES RÉSIDUELLES SUPPRIMÉES",seedApplied:"Graine {seed} appliquée. La scène initiale a été réinitialisée.",recordExported:"Rapport d’expérience exporté · graine {seed} · {particles} particules · {bodies} corps célestes.",cosmicSolarInfo:"ARRCC · GRAVITÉ À N CORPS · ÉROSION D’IMPACT · FRAGMENTATION · ACCRÉTION",cosmicBlackHoleInfo:"ÉCHELLE DE TROU NOIR · particules agrégées en champs thermiques et radiatifs",cosmicMicroInfo:"ÉCHELLE MICROSCOPIQUE · particules individuelles visibles",radiationFieldInfo:"MATIÈRE AGRÉGÉE · {particles} particules · {photons} photons · température locale maximale estimée : {temperature} K"
+});
 const LANGUAGE_NAMES={
  en:"English",fr:"Français",es:"Español",de:"Deutsch",it:"Italiano",pt:"Português",nl:"Nederlands",ar:"العربية",zh:"中文",ja:"日本語",ru:"Русский",
  ko:"한국어",hi:"हिन्दी",tr:"Türkçe",pl:"Polski",sv:"Svenska",da:"Dansk",no:"Norsk",fi:"Suomi",el:"Ελληνικά",he:"עברית",id:"Bahasa Indonesia",ms:"Bahasa Melayu",th:"ไทย",vi:"Tiếng Việt",uk:"Українська",cs:"Čeština",ro:"Română",hu:"Magyar",bn:"বাংলা",sw:"Kiswahili"
@@ -810,7 +816,7 @@ function beginPlacement(kind,key){
  }
  placementPreview.visible=true;
  const cancel=document.getElementById("cancelPlacementButton");if(cancel)cancel.style.display="inline-block";
- setStatus("Placement : cliquez ou touchez l’emplacement souhaité dans l’espace.");
+ setStatus(tr("placementHint"));
 }
 function cancelPlacement(){
  placementRequest=null;dragging=false;pointerStart=null;activePointers.clear();
@@ -1591,9 +1597,9 @@ function selectObjectFromList(value){
   else if(kind==='c:')selectedCosmicObject=cosmicObjects.find(x=>x.id===id)||null;
  }
  showSelectionEditor();updateSelectedReadout();focusSelectedObject();
- if(selectedCosmicObject)setStatus('ASTRE SÉLECTIONNÉ · '+selectedCosmicObject.name);
- else if(selectedBlackHole)setStatus('TROU NOIR SÉLECTIONNÉ · '+selectedBlackHole.mass.toExponential(3)+' kg');
- else if(selectedParticle)setStatus('PARTICULE SÉLECTIONNÉE · '+particleName(selectedParticle.type));
+ if(selectedCosmicObject)setStatus(tr("objectSelected")+' · '+selectedCosmicObject.name);
+ else if(selectedBlackHole)setStatus(tr("blackHoleSelectedStatus")+' · '+selectedBlackHole.mass.toExponential(3)+' kg');
+ else if(selectedParticle)setStatus(tr("particleSelectedStatus")+' · '+particleName(selectedParticle.type));
  refreshObjectList();
 }
 
@@ -1630,15 +1636,15 @@ function deleteSelectedObject(){
 function applySelectedChanges(){
  const mass=Number(document.getElementById("editMass").value);
  if(selectedBlackHole){
-  if(!Number.isFinite(mass)||mass<=0){setStatus("Mass must be positive");return;}
-  const spin=Number(document.getElementById("editSpin").value);if(!Number.isFinite(spin)){setStatus("Spin must be between 0 and 0.998");return;}
-  updateBlackHoleMass(selectedBlackHole,mass);updateBlackHoleSpin(selectedBlackHole,spin);updateSpacetimeGrid();showSelectionEditor();setStatus("Black-hole mass updated · rₛ = "+selectedBlackHole.rs.toExponential(3)+" m");return;
+  if(!Number.isFinite(mass)||mass<=0){setStatus(tr("massPositive"));return;}
+  const spin=Number(document.getElementById("editSpin").value);if(!Number.isFinite(spin)){setStatus(tr("spinRange"));return;}
+  updateBlackHoleMass(selectedBlackHole,mass);updateBlackHoleSpin(selectedBlackHole,spin);updateSpacetimeGrid();showSelectionEditor();setStatus(tr("blackHoleUpdated")+" · rₛ = "+selectedBlackHole.rs.toExponential(3)+" m");return;
  }
  const p=selectedParticle;if(!p)return;
  const charge=Number(document.getElementById("editCharge").value)*E_CHARGE;
  const radius=Number(document.getElementById("editRadius").value);
  const target=document.getElementById("editType").value;
- if(!Number.isFinite(mass)||mass<0||!Number.isFinite(charge)||!Number.isFinite(radius)||radius<=0){setStatus("Invalid particle properties");return;}
+ if(!Number.isFinite(mass)||mass<0||!Number.isFinite(charge)||!Number.isFinite(radius)||radius<=0){setStatus(tr("invalidParticleProperties"));return;}
  const targetSpec=SPECIES[target];
  const massMatch=(targetSpec.mass===0&&mass===0)||(targetSpec.mass>0&&Math.abs(mass-targetSpec.mass)<=targetSpec.mass*1e-6);
  const chargeMatch=Math.abs(charge-targetSpec.charge)<=E_CHARGE*1e-6;
@@ -1898,7 +1904,7 @@ function addCelestialObject(position=null,options={}){
   selectedParticle=null;selectedBlackHole=null;selectedCosmicObject=body;showSelectionEditor();focusSelectedObject();refreshObjectList();
   const satelliteOrbit=SATELLITE_ORBITS[key];
   const orbitText=satelliteOrbit?" · orbite="+(satelliteOrbit.radius/1000).toLocaleString(lang==="fr"?"fr-FR":"en-US",{maximumFractionDigits:0})+" km autour de "+CELESTIAL_CATALOG[satelliteOrbit.parent].name:item.orbitAU?" · a="+item.orbitAU+(lang==="fr"?" UA":" AU"):"";
-  setStatus(item.name+" · M="+item.mass.toExponential(3)+" kg · R="+item.radius.toExponential(3)+" m"+orbitText+(body.placementAdjusted?" · POSITION AJUSTÉE POUR UNE ORBITE SÛRE":""));
+  setStatus(item.name+" · M="+item.mass.toExponential(3)+" kg · R="+item.radius.toExponential(3)+" m"+orbitText+(body.placementAdjusted?" · "+tr("safeOrbitPosition"):""));
   if(spacetime4DMode)updateSpacetime4D();
   updateGravitationalWaves(0);
  }
@@ -2203,10 +2209,8 @@ function updateCosmicMode(){
  refreshBlackHoleVisualScale();
  const info=document.getElementById("cosmicInfo");
  updateDeepSpaceLOD();
- if(info)info.textContent=cosmicModeActive?
-  "ARRCC · N-BODY GRAVITY · IMPACT EROSION · FRAGMENTATION · ACCRETION":
-  aggregate?"ÉCHELLE DE TROU NOIR · particules agrégées en champs thermiques/radiatifs":
-  "ÉCHELLE MICROSCOPIQUE · particules individuelles visibles";
+ if(info)info.textContent=cosmicModeActive?tr("cosmicSolarInfo"):
+  aggregate?tr("cosmicBlackHoleInfo"):tr("cosmicMicroInfo");
 }
 
 function spawnCelestialImpact(position,radius,stellar=false){
@@ -2495,7 +2499,7 @@ function fragmentCelestialBody(body,impactPosition,severity=1){
   addFragmentBody(body,position.clone().add(offset),velocity.clone().add(kick),fragmentMass,Math.cbrt(body.radius**3*(1-retainedFraction)/count),parentColor,i+1);
  }
  if(selectedCosmicObject===body)selectedCosmicObject=null;
- setStatus((stellar?"DÉSINTÉGRATION STELLAIRE":"FRAGMENTATION CATASTROPHIQUE")+" · "+body.name+" · fragments="+count);
+ setStatus((stellar?tr("stellarDisruption"):tr("catastrophicFragmentation"))+" · "+body.name+" · fragments="+count);
  updateCosmicMode();refreshObjectList();
 }
 
@@ -2644,7 +2648,7 @@ function updateCelestialBlackHoleInteractions(realDt){
    bh.horizon.scale.set(1,1-.12*bh.spin,1);
   }
   emitGravitationalWave(bh.position,bh.mass,.42,stellar?'stellar-accretion':'celestial-accretion');
-  setStatus((stellar?'DÉRUPTION STELLAIRE':'ACCRÉTION')+' · '+body.name+' absorbé par le trou noir · +'+accretedMass.toExponential(2)+' kg');
+  setStatus((stellar?tr("stellarAccretion"):tr("accretion"))+' · '+body.name+' '+tr("absorbedByBlackHole")+' · +'+accretedMass.toExponential(2)+' kg');
  }
  if(captured.length){
   refreshBlackHoleVisualScale();
@@ -2783,7 +2787,7 @@ function updateCosmicRadiationField(){
  }
  const geo=cosmicRadiationPoints.geometry;geo.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));geo.setAttribute("color",new THREE.Float32BufferAttribute(colors,3));geo.computeBoundingSphere();
  cosmicRadiationPoints.material.size=.025+Math.min(.11,Math.log10(1+totalPhotons)*.025);
- const info=document.getElementById("cosmicInfo");if(info)info.textContent="MATIÈRE AGRÉGÉE · "+particles.length+" particules calculées · "+totalPhotons+" photons · T locale estimée max. "+(peakT?peakT.toExponential(2):"0")+" K · champs lumineux issus des photons";
+ const info=document.getElementById("cosmicInfo");if(info)info.textContent=tr("radiationFieldInfo").replace("{particles}",String(particles.length)).replace("{photons}",String(totalPhotons)).replace("{temperature}",peakT?peakT.toExponential(2):"0");
 }
 
 function toggleArenaBoundary(){arenaBoundaryVisible=!arenaBoundaryVisible;arenaBoundaryGroup.visible=arenaBoundaryVisible;document.getElementById("cubeButton").textContent=tr(arenaBoundaryVisible?"cubeOn":"cubeOff")}
@@ -2805,7 +2809,7 @@ function toggleHorizons(){
 function clearResidualParticles(){
  particles.slice().forEach(removeParticle);
  updateParticleCount();updateSelectedReadout();refreshObjectList();
- setStatus(lang==="fr"?"PARTICULES RÉSIDUELLES SUPPRIMÉES":"RESIDUAL PARTICLES CLEARED");
+ setStatus(tr("residualParticlesCleared"));
 }
 
 function toggleSpacetimeGrid(){
@@ -3155,7 +3159,7 @@ function applyExperimentSeed() {
     seedExperiment(value);
     physicsAccumulator = 0;
     resetExperiment();
-    setStatus("Seed " + experimentSeed + " applied. The initial scene has been reset.");
+    setStatus(tr("seedApplied").replace("{seed}",String(experimentSeed)));
     input?.removeAttribute("aria-invalid");
   } catch (error) {
     setStatus(error.message);
@@ -3207,7 +3211,7 @@ function exportExperimentRecord() {
   link.download = "arrcc-experiment-" + experimentSeed + "-" + new Date().toISOString().replace(/[:.]/g, "-") + ".json";
   document.body.appendChild(link); link.click(); link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  setStatus("Experiment record exported · seed " + experimentSeed + " · " + particles.length + " particles · " + cosmicObjects.length + " celestial bodies.");
+  setStatus(tr("recordExported").replace("{seed}",String(experimentSeed)).replace("{particles}",String(particles.length)).replace("{bodies}",String(cosmicObjects.length)));
 }
 
 // -----------------------------------------------------------------------------
