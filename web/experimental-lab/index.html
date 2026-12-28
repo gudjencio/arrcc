@@ -919,7 +919,7 @@ function commitPlacement(e){
   const preset=BLACK_HOLE_PRESETS[request.key]||BLACK_HOLE_PRESETS.intermediate;
   const bh=buildBlackHole(preset.mass,physicalPoint,preset.spin,randomDirection().multiplyScalar(.006+randomUnit()*.012));
   emitGravitationalWave(bh.position,bh.mass,.72,"formation");updateCosmicMode();updateSpacetimeGrid();selectedBlackHole=bh;selectedParticle=null;selectedCosmicObject=null;showSelectionEditor();focusSelectedObject();refreshObjectList();
-  setStatus(tr("blackHoleCreated")+" · "+preset.label+" · r₊="+bh.rs.toExponential(2)+" m");
+  setStatus(tr("blackHoleCreated")+" · "+blackHolePresetLabel(request.key)+" · r₊="+bh.rs.toExponential(2)+" m");
  }else if(request.kind==="celestial") addCelestialObject(point);
 }
 function pickSceneObject(e){
@@ -1154,6 +1154,8 @@ const BLACK_HOLE_PRESETS={
  supermassive:{label:"Supermassive (Sgr A* scale)",mass:4.3e6*SOLAR_MASS,spin:.72},
  ultramassive:{label:"Ultramassive (M87* scale)",mass:6.5e9*SOLAR_MASS,spin:.88}
 };
+const BLACK_HOLE_LABEL_KEYS={ultraMicro:"bhUltraMicro",micro:"bhMicro",primordial:"bhPrimordial",intermediate:"bhIntermediate",stellar:"bhStellar",kerr:"bhKerr",supermassive:"bhSupermassive",ultramassive:"bhUltramassive"};
+function blackHolePresetLabel(key){return tr(BLACK_HOLE_LABEL_KEYS[key]||"bhIntermediate")}
 function blackHoleVisualRadius(mass){
  // Display marker only: never inflate the event horizon into a giant shell.
  // The physical Kerr radius remains in bh.rs for gravity/accretion calculations.
@@ -1274,7 +1276,7 @@ function addBlackHoleAt(position,key){
  const velocity=randomDirection().multiplyScalar(0.006+randomUnit()*.012);
  const bh=buildBlackHole(preset.mass,position,preset.spin,velocity);
  emitGravitationalWave(bh.position,bh.mass,.72,"formation");
- if(cosmicModeActive)rebuildCelestialSceneLayout();updateCosmicMode();updateSpacetimeGrid();selectedBlackHole=bh;selectedParticle=null;selectedCosmicObject=null;showSelectionEditor();focusSelectedObject();refreshObjectList();setStatus(tr("blackHoleCreated")+" · "+preset.label+" · r₊="+bh.rs.toExponential(2)+" m");
+ if(cosmicModeActive)rebuildCelestialSceneLayout();updateCosmicMode();updateSpacetimeGrid();selectedBlackHole=bh;selectedParticle=null;selectedCosmicObject=null;showSelectionEditor();focusSelectedObject();refreshObjectList();setStatus(tr("blackHoleCreated")+" · "+blackHolePresetLabel(key)+" · r₊="+bh.rs.toExponential(2)+" m");
 }
 function removeBlackHole(bh){bh.core.parent?.remove(bh.core);bh.horizon.parent?.remove(bh.horizon);disposeAccretionDisc(bh.disk);bh.core.geometry.dispose();bh.core.material.dispose();bh.horizon.geometry.dispose();bh.horizon.material.dispose();blackHoles=blackHoles.filter(x=>x!==bh);if(selectedBlackHole===bh)selectedBlackHole=null;refreshObjectList();if(cosmicModeActive)rebuildCelestialSceneLayout();else refreshBlackHoleVisualScale();updateCosmicMode();updateSpacetimeGrid();}
 function updateBlackHoleMass(bh,mass){
