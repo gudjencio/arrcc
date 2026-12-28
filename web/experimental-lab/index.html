@@ -542,7 +542,14 @@ function setInterfaceLanguage(code){
  applyTranslations();
  const label=document.getElementById("languageLabel");if(label)label.textContent=({fr:"LANGUE",en:"LANGUAGE",es:"IDIOMA",de:"SPRACHE",it:"LINGUA",pt:"IDIOMA",ja:"言語",zh:"语言",ar:"اللغة"})[code]||"LANGUAGE";
 }
-function tr(id){return T[id]||EXTRA_TEXT[lang]?.[id]||translations.en[id]||EXTRA_TEXT.en[id]||id}
+function tr(id){
+ // Never silently mix English into the French interface. For other locales,
+ // English remains the intentional fallback until their translations are complete.
+ const translated=T?.[id]||EXTRA_TEXT[lang]?.[id]||translations[lang]?.[id]||EXTRA_TEXT[lang]?.[id];
+ if(translated)return translated;
+ if(lang==="fr")return id;
+ return translations.en[id]||EXTRA_TEXT.en[id]||id;
+}
 const PARTICLE_NAMES={
  en:{photon:"Photon",electron:"Electron",positron:"Positron",proton:"Proton",neutron:"Neutron",neutrino:"Neutrino",quark:"Quark (illustrative)",gluon:"Gluon (illustrative)"},
  fr:{photon:"Photon",electron:"Électron",positron:"Positron",proton:"Proton",neutron:"Neutron",neutrino:"Neutrino",quark:"Quark (illustratif)",gluon:"Gluon (illustratif)",gluon1:"Gluon · état 1",gluon2:"Gluon · état 2",gluon3:"Gluon · état 3",gluon4:"Gluon · état 4",gluon5:"Gluon · état 5",gluon6:"Gluon · état 6",gluon7:"Gluon · état 7",gluon8:"Gluon · état 8",muon:"Muon",antimuon:"Antimuon",tau:"Tau",antitau:"Antitau",nue:"Neutrino électronique",numu:"Neutrino muonique",nutau:"Neutrino tauique",antinue:"Antineutrino électronique",antinumu:"Antineutrino muonique",antinutau:"Antineutrino tauique",up:"Quark up",antiUp:"Antiquark up",down:"Quark down",antiDown:"Antiquark down",charm:"Quark charm",antiCharm:"Antiquark charm",strange:"Quark strange",antiStrange:"Antiquark strange",top:"Quark top",antiTop:"Antiquark top",bottom:"Quark bottom",antiBottom:"Antiquark bottom",Wplus:"Boson W⁺",Wminus:"Boson W⁻",Z:"Boson Z",higgs:"Boson de Higgs"},
