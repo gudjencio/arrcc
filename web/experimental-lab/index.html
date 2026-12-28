@@ -3506,6 +3506,11 @@ function clearMolecularZones(){
 function updateVultaZoneUI(){
   const zoneCount=document.getElementById("arrccZoneCount"),atomCount=document.getElementById("arrccAtomCount"),list=document.getElementById("arrccZoneList");
   if(!zoneCount||!atomCount||!list)return;
+  const molecularStatus=document.getElementById("arrccMolecularStatus");
+  if(molecularStatus){
+    const repairing=arrccZones.some(z=>z.repairing),damaged=arrccZones.some(z=>z.damaged);
+    molecularStatus.textContent=!arrccZones.length?tr("pending"):repairing?tr("geometricRepairing"):damaged?tr("zonesDamaged"):tr("referenceRestored");
+  }
   zoneCount.textContent=String(arrccZones.length);
   atomCount.textContent=String(arrccZones.reduce((n,z)=>n+z.atoms.length,0));
   list.replaceChildren();
@@ -3574,11 +3579,12 @@ try{
  const seedInput=document.getElementById("experimentSeed");if(seedInput)seedInput.value=String(experimentSeed);
  initializeDefaultSolarSystem();
  refreshObjectList();
+ updateVultaZoneUI();
  running=false;updateStateText();updateParticleCount();updateSelectedReadout();
  document.getElementById("fourDButton").textContent=fourDButtonText();
  updateTimeArrowsButton();document.getElementById("pauseButton").disabled=true;
  updateCosmicEpochLabel();
- const hubbleLabel=document.getElementById("hubbleFlowLabel");if(hubbleLabel)hubbleLabel.textContent=lang==="fr"?"RÉCESSION DE HUBBLE AU BORD DE LA GRILLE":"HUBBLE RECESSION AT GRID EDGE";
+ const hubbleLabel=document.getElementById("hubbleFlowLabel");if(hubbleLabel)hubbleLabel.textContent=tr("hubbleFlowLabel");
  animate(0);
 }catch(err){console.error(err);setStatus(tr("noThree"));document.getElementById("welcomeText").textContent=tr("noThree")}
 </script>
