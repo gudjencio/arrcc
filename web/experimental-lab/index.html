@@ -430,8 +430,17 @@ Object.assign(EXTRA_TEXT.en,{
  bhUltraMicro:"Ultra-microscopic · 10⁸ kg",bhMicro:"Micro / primordial · 10¹² kg",bhPrimordial:"Primordial · 10²² kg",bhIntermediate:"Intermediate · 10²⁶ kg",bhStellar:"Stellar · 10³⁰ kg",bhKerr:"Rotating Kerr · 10³⁰ kg",bhSupermassive:"Supermassive · ~4.3 million M☉",bhUltramassive:"Ultramassive · ~6.5 billion M☉"
 });
 Object.assign(EXTRA_TEXT.fr,{orbitLabel:"orbite",around:"autour de"});
+Object.assign(EXTRA_TEXT.en,{
+ allObjects:"All objects present",celestialSelected:"CELESTIAL BODY SELECTED",blackHoleEditHint:"Mass in kg and Kerr spin parameter (0 to 0.998).",
+ physicalMass:"Physical mass",radiusLabel:"Radius",diameterLabel:"Diameter",orbitalDistanceLabel:"Orbital distance",notDefined:"not defined",minimumSizeNote:"Minimum on-screen size is only a visibility aid."
+});
+Object.assign(EXTRA_TEXT.fr,{
+ allObjects:"Tous les objets présents",celestialSelected:"ASTRE SÉLECTIONNÉ",blackHoleEditHint:"Masse en kg et paramètre de spin de Kerr (de 0 à 0,998).",
+ physicalMass:"Masse réelle",radiusLabel:"Rayon",diameterLabel:"Diamètre",orbitalDistanceLabel:"Distance orbitale",notDefined:"non définie",minimumSizeNote:"La taille minimale à l’écran est uniquement un artifice de visibilité."
+});
 Object.assign(EXTRA_TEXT.fr,{particleDestruction:"destruction après 2 secondes simulées",stellarMerger:"FUSION STELLAIRE",impactAccretion:"IMPACT ET ACCRÉTION"});
 Object.assign(EXTRA_TEXT.fr,{
+ hubbleFlowLabel:"RÉCESSION DE HUBBLE AU BORD DE LA GRILLE",
  cancelPlacement:"ANNULER LE PLACEMENT",particleType:"Type de particule",blackHoleType:"Type de trou noir",celestialType:"Corps céleste",experimentSeedAria:"Graine aléatoire de l’expérience",hubbleFlowLabel:"RÉCESSION DE HUBBLE AU BORD DE LA GRILLE",
  fourDOn:"ESPACE-TEMPS 4D : ACTIF",fourDOff:"ESPACE-TEMPS 4D : INACTIF",timeArrowsOn:"FLÈCHES TEMPORELLES : OUI",timeArrowsOff:"FLÈCHES TEMPORELLES : NON",
  bhUltraMicro:"Ultra-microscopique · 10⁸ kg",bhMicro:"Micro / primordial · 10¹² kg",bhPrimordial:"Primordial · 10²² kg",bhIntermediate:"Masse intermédiaire · 10²⁶ kg",bhStellar:"Masse stellaire · 10³⁰ kg",bhKerr:"Kerr rotatif · 10³⁰ kg",bhSupermassive:"Supermassif · ~4,3 millions M☉",bhUltramassive:"Ultramassif · ~6,5 milliards M☉"
@@ -540,7 +549,17 @@ function setInterfaceLanguage(code){
  document.documentElement.dir=code==="ar"||code==="he"?"rtl":"ltr";
  try{localStorage.setItem("arrcc-language",code)}catch(e){}
  applyTranslations();
- const label=document.getElementById("languageLabel");if(label)label.textContent=({fr:"LANGUE",en:"LANGUAGE",es:"IDIOMA",de:"SPRACHE",it:"LINGUA",pt:"IDIOMA",ja:"言語",zh:"语言",ar:"اللغة"})[code]||"LANGUAGE";
+ // Refresh stateful content as well as static labels when the locale changes.
+ if(threeReady){
+  updateCosmicMode();
+  refreshObjectList();
+  showSelectionEditor();
+  updateCosmicEpochLabel();
+  updateVultaZoneUI();
+  updateTimeArrowsButton();
+ }
+ const label=document.getElementById("languageLabel");if(label)label.textContent=tr("language");
+ const languageSelect=document.getElementById("languageSelect");if(languageSelect)languageSelect.setAttribute("aria-label",tr("language"));
 }
 function tr(id){
  // Never silently mix English into the French interface. For other locales,
@@ -570,6 +589,10 @@ function applyTranslations(){
  const cameraLabels={cameraBackButton:"cameraBack",solarSystemViewButton:"showSolarSystem",zoomInButton:"zoomIn",zoomOutButton:"zoomOut",zoomResetButton:"resetZoom"};
  Object.entries(cameraLabels).forEach(([id,key])=>{const el=document.getElementById(id);if(el){el.title=tr(key);el.setAttribute("aria-label",tr(key));}});
  const canvasLabel=document.getElementById("scene");if(canvasLabel)canvasLabel.setAttribute("aria-label",tr("canvasLabel"));
+ const languageSelect=document.getElementById("languageSelect");if(languageSelect)languageSelect.setAttribute("aria-label",tr("language"));
+ const objectList=document.getElementById("objectList");if(objectList)objectList.setAttribute("aria-label",tr("allObjects"));
+ const cosmicInfo=document.getElementById("cosmicInfo");if(cosmicInfo&&!threeReady)cosmicInfo.textContent=tr("cosmicMicroInfo");
+ const hubbleLabel=document.getElementById("hubbleFlowLabel");if(hubbleLabel)hubbleLabel.textContent=tr("hubbleFlowLabel");
  const cameraControls=document.querySelector(".cameraControls");if(cameraControls)cameraControls.setAttribute("aria-label",tr("cameraControls"));
  document.getElementById("cubeButton").textContent=tr("cubeOn");if(document.getElementById("horizonButton"))document.getElementById("horizonButton").textContent=tr("horizonOn");document.getElementById("gridButton").textContent=tr(spacetimeGridVisible?"gridOn":"gridOff");if(document.getElementById("clearParticlesButton"))document.getElementById("clearParticlesButton").textContent=tr("clearParticles");document.getElementById("cmbButton").textContent=tr("cmbOn");document.getElementById("timeRateLabel").textContent=tr("timeRate");document.getElementById("selectionTitle").textContent=tr("selectionTitle");document.getElementById("editTypeLabel").textContent=tr("editType");document.getElementById("editMassLabel").textContent=tr("editMass");document.getElementById("editChargeLabel").textContent=tr("editCharge");document.getElementById("editRadiusLabel").textContent=tr("editRadius");document.getElementById("editSpinLabel").textContent=tr("editSpin");document.getElementById("applyEditButton").textContent=tr("applyEdit");document.getElementById("deleteSelectedButton").textContent=tr("deleteSelected");document.getElementById("deselectButton").textContent=tr("deselect");document.getElementById("selectionHint").textContent=tr("selectionHint");
  const select=document.getElementById("particleType"),editSelect=document.getElementById("editType");
@@ -1660,11 +1683,13 @@ function showSelectionEditor(){
  document.getElementById("editCharge").value=p?p.charge/E_CHARGE:0;
  document.getElementById("editRadius").value=p?p.visualRadius:isBH?selectedBlackHole.visualRadius:selectedCosmicObject.displayRadius;
  document.getElementById("editSpin").value=isBH?selectedBlackHole.spin:0;
- document.getElementById("selectionTitle").textContent=isBH?tr("blackHoleSelected"):isCosmic?(lang==="fr"?"ASTRE SÉLECTIONNÉ":"CELESTIAL BODY SELECTED"):tr("particleSelected");
+ document.getElementById("selectionTitle").textContent=isBH?tr("blackHoleSelected"):isCosmic?tr("celestialSelected"):tr("particleSelected");
  const selectedSatelliteOrbit=isCosmic?SATELLITE_ORBITS[selectedCosmicObject.key]:null;
- const orbitFr=selectedSatelliteOrbit?(selectedSatelliteOrbit.radius/1000).toLocaleString("fr-FR",{maximumFractionDigits:2})+" km autour de "+(CELESTIAL_CATALOG[selectedSatelliteOrbit.parent]?.name||selectedSatelliteOrbit.parent):selectedCosmicObject?.orbitAU?selectedCosmicObject.orbitAU+" UA":"non définie";
- const orbitEn=selectedSatelliteOrbit?(selectedSatelliteOrbit.radius/1000).toLocaleString("en-US",{maximumFractionDigits:2})+" km around "+(CELESTIAL_CATALOG[selectedSatelliteOrbit.parent]?.name||selectedSatelliteOrbit.parent):selectedCosmicObject?.orbitAU?selectedCosmicObject.orbitAU+" AU":"not defined";
- document.getElementById("selectionHint").textContent=isBH?"Masse en kg et paramètre de spin de Kerr (0 à 0,998).":isCosmic?(lang==="fr"?"Masse réelle : "+selectedCosmicObject.mass.toExponential(3)+" kg · Rayon : "+selectedCosmicObject.radius.toLocaleString("fr-FR")+" m · Diamètre : "+(selectedCosmicObject.radius*2/1000).toLocaleString("fr-FR",{maximumFractionDigits:2})+" km · Distance orbitale : "+orbitFr+". La taille minimale à l’écran est uniquement un artifice de visibilité.":"Physical mass: "+selectedCosmicObject.mass.toExponential(3)+" kg · Radius: "+selectedCosmicObject.radius.toLocaleString("en-US")+" m · Diameter: "+(selectedCosmicObject.radius*2/1000).toLocaleString("en-US",{maximumFractionDigits:2})+" km · Orbital distance: "+orbitEn+". Minimum on-screen size is only a visibility aid."):tr("selectionHint");
+ const locale=lang==="fr"?"fr-FR":"en-US";
+ const orbit=selectedSatelliteOrbit?(selectedSatelliteOrbit.radius/1000).toLocaleString(locale,{maximumFractionDigits:2})+" km "+tr("around")+" "+localizeCelestialName(selectedSatelliteOrbit.parent,CELESTIAL_CATALOG[selectedSatelliteOrbit.parent]?.name||selectedSatelliteOrbit.parent):selectedCosmicObject?.orbitAU?selectedCosmicObject.orbitAU+(lang==="fr"?" UA":" AU"):tr("notDefined");
+ document.getElementById("selectionHint").textContent=isBH?tr("blackHoleEditHint"):isCosmic?
+  tr("physicalMass")+": "+selectedCosmicObject.mass.toExponential(3)+" kg · "+tr("radiusLabel")+": "+selectedCosmicObject.radius.toLocaleString(locale)+" m · "+tr("diameterLabel")+": "+(selectedCosmicObject.radius*2/1000).toLocaleString(locale,{maximumFractionDigits:2})+" km · "+tr("orbitalDistanceLabel")+": "+orbit+". "+tr("minimumSizeNote"):
+  tr("selectionHint");
  updateSelectedReadout();
 }
 function clearSelection(){selectedParticle=null;selectedBlackHole=null;selectedCosmicObject=null;showSelectionEditor();updateSelectedReadout();refreshObjectList()}
@@ -3382,13 +3407,13 @@ function makeVultaBond(parent,a,b){
   parent.add(mesh);
   return mesh;
 }
-function createVultaZone(worldPosition,label){
+function createVultaZone(worldPosition,label,labelKey=null){
   ensureVultaMolecularGroup();
   const id="VZ-"+(++arrccZoneSerial).toString().padStart(3,"0");
   const frame=new THREE.Group();frame.name=id+" world-anchored local frame";frame.position.copy(worldPosition);
   // Local coordinates remain attached to this frame; camera orbit/zoom never rewrites them.
   const axes=new THREE.AxesHelper(.34);axes.material.depthTest=false;axes.renderOrder=5;frame.add(axes);
-  const zoneData={id,label:label||tr("molecularZone"),frame,atoms:[],bonds:[],reference:[],damaged:false,repairProgress:1,repairing:false};
+  const zoneData={id,label:label||tr("molecularZone"),labelKey:labelKey||null,frame,atoms:[],bonds:[],reference:[],damaged:false,repairProgress:1,repairing:false};
   const atomRoot=new THREE.Group();frame.add(atomRoot);
   ARRCC_DEMO_FRAGMENT.atoms.forEach((a,index)=>{
     const ref=new THREE.Vector3(...a.p);
@@ -3432,8 +3457,8 @@ function startMolecularZonePlacement(){
 }
 function addDemoMolecularZones(){
   if(arrccZones.length)clearMolecularZones();
-  createVultaZone(new THREE.Vector3(-.62,.05,0),tr("zoneA"));
-  createVultaZone(new THREE.Vector3(.62,-.05,0),tr("zoneB"));
+  createVultaZone(new THREE.Vector3(-.62,.05,0),tr("zoneA"),"zoneA");
+  createVultaZone(new THREE.Vector3(.62,-.05,0),tr("zoneB"),"zoneB");
   cameraFocusTarget.set(0,0,0);cameraDistance=3.1;
   document.getElementById("arrccMolecularStatus").textContent=tr("zonesDamaged");
   setStatus(tr("demoZonesCreated"));
@@ -3486,6 +3511,7 @@ function updateVultaZoneUI(){
   list.replaceChildren();
   arrccZones.forEach((z)=>{
     const card=document.createElement("div");card.className="arrccZone";
+    if(z.labelKey)z.label=tr(z.labelKey);
     const title=document.createElement("strong");title.textContent=z.label+" · "+z.id;
     const state=document.createElement("small");state.textContent=z.repairing?tr("geometricRepairing"):z.damaged?tr("perturbedStructure"):tr("referenceGeometry");
     const pos=document.createElement("small");pos.textContent=tr("worldCoordinates")+" : "+z.frame.position.toArray().map(v=>v.toFixed(3)).join(", ");
