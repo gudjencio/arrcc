@@ -408,6 +408,7 @@ Object.assign(EXTRA_TEXT.en,{
  cameraBack:"Return to previous view",showSolarSystem:"Show solar system",zoomIn:"Zoom in",zoomOut:"Zoom out",resetZoom:"Reset zoom",canvasLabel:"Interactive ARRCC 3D laboratory scene",cameraControls:"Camera controls",language:"LANGUAGE",
  placeZoneStatus:"ARRCC · Click in the scene to anchor a new molecular zone.",zoneA:"Zone A · region 01",zoneB:"Zone B · region 02",zonesDamaged:"2 DAMAGED ZONES",demoZonesCreated:"ARRCC · Two demonstration zones created in the world frame.",noZonesToRestore:"ARRCC · There are no zones to restore.",restorationSimulated:"RESTORATION SIMULATED",noDamage:"NO DAMAGE",zoneRestorationStarted:"{count} zone(s) · geometric restoration started (educational model).",pending:"PENDING",geometricRepairing:"Geometric restoration in progress",perturbedStructure:"Perturbed structure",referenceGeometry:"Reference geometry",worldCoordinates:"World coordinates",referenceRestored:"REFERENCE STRUCTURES RESTORED",molecularZone:"Molecular zone"
 });
+Object.assign(EXTRA_TEXT.en,{fourDHud:"4D DIAGRAM: PAST · PRESENT · FUTURE",mergedStar:"Merged star",mergedBody:"Merged celestial body"});
 Object.assign(EXTRA_TEXT.fr,{
  experimentSeed:"GRAINE DE L’EXPÉRIENCE",applySeedReset:"APPLIQUER LA GRAINE ET RÉINITIALISER",exportRecord:"EXPORTER LE RAPPORT D’EXPÉRIENCE",objectList:"OBJETS PRÉSENTS",objectListEmpty:"Choisir un objet déjà présent…",objectParticle:"PARTICULE",objectBlackHole:"TROU NOIR",objectCelestial:"CORPS CÉLESTE",
  molecularTitle:"ARRCC · ESPACE DE RECONSTRUCTION MOLÉCULAIRE",molecularIntro:"Démonstration multi-zones : chaque zone possède son propre repère local, ancré dans le repère monde de la scène. La rotation de la caméra ne modifie pas les coordonnées des zones.",placeZone:"PLACER UNE ZONE 3D",loadDemoZones:"CHARGER 2 ZONES DE DÉMONSTRATION",simulateRestoration:"SIMULER LA RESTAURATION",clearZones:"EFFACER LES ZONES",activeZones:"ZONES ACTIVES",atomEntities:"ENTITÉS ATOMIQUES VISUALISÉES",modelState:"ÉTAT DU MODÈLE",scientificLimit:"LIMITE SCIENTIFIQUE",scientificLimitText:"Cette première version restaure la géométrie d’un modèle 3D pédagogique à partir de coordonnées de référence. Elle ne calcule pas encore les liaisons quantiques, la dynamique moléculaire, la chimie réelle ni une réparation dans un organisme. Le repère monde est stable dans cette scène virtuelle ; une localisation physique indépendante de la position d’un appareil nécessitera ultérieurement un système de suivi spatial et un recalage sur le sujet.",
@@ -556,7 +557,7 @@ function applyTranslations(){
   celestialSelect.innerHTML="";
   const groups=new Map();
   for(const [key,item] of Object.entries(CELESTIAL_CATALOG)){
-   const category=item.category||"Autres";
+   const category=localizeCelestialCategory(item.category||"Autres");
    let group=groups.get(category);
    if(!group){
     group=document.createElement("optgroup");
@@ -567,8 +568,8 @@ function applyTranslations(){
    const option=document.createElement("option");
    option.value=key;
    const satelliteOrbit=SATELLITE_ORBITS[key];
-   const orbitalLabel=satelliteOrbit?" · "+(satelliteOrbit.radius/1000).toLocaleString(lang==="fr"?"fr-FR":"en-US",{maximumFractionDigits:0})+" km / "+(CELESTIAL_CATALOG[satelliteOrbit.parent]?.name||satelliteOrbit.parent):item.orbitAU?" · "+item.orbitAU+(lang==="fr"?" UA":" AU"):"";
-   option.textContent=(item.subtype?item.subtype+" — ":"")+item.name+" · Ø "+(item.radius*2/1000).toLocaleString(lang==="fr"?"fr-FR":"en-US",{maximumFractionDigits:0})+" km"+orbitalLabel;
+   const orbitalLabel=satelliteOrbit?" · "+(satelliteOrbit.radius/1000).toLocaleString(lang==="fr"?"fr-FR":"en-US",{maximumFractionDigits:0})+" km / "+localizeCelestialName(satelliteOrbit.parent,CELESTIAL_CATALOG[satelliteOrbit.parent]?.name||satelliteOrbit.parent):item.orbitAU?" · "+item.orbitAU+(lang==="fr"?" UA":" AU"):"";
+   option.textContent=(item.subtype?item.subtype+" — ":"")+localizeCelestialName(key,item.name)+" · Ø "+(item.radius*2/1000).toLocaleString(lang==="fr"?"fr-FR":"en-US",{maximumFractionDigits:0})+" km"+orbitalLabel;
    group.appendChild(option);
   }
   if(CELESTIAL_CATALOG[previousCelestial])celestialSelect.value=previousCelestial;
@@ -1589,7 +1590,7 @@ function refreshObjectList(){
  const entries=[];
  for(const p of particles)entries.push({value:'p:'+p.id,label:tr('objectParticle')+' · '+particleName(p.type)+' · '+p.id.slice(0,7)});
  for(const bh of blackHoles)entries.push({value:'b:'+bh.id,label:tr('objectBlackHole')+' · '+bh.mass.toExponential(2)+' kg · '+bh.id.slice(0,7)});
- for(const o of cosmicObjects){const dKm=(o.radius*2/1000).toLocaleString(lang==='fr'?'fr-FR':'en-US',{maximumFractionDigits:0});const satelliteOrbit=SATELLITE_ORBITS[o.key];const orbit=satelliteOrbit?' · '+(satelliteOrbit.radius/1000).toLocaleString(lang==='fr'?'fr-FR':'en-US',{maximumFractionDigits:0})+' km / '+(CELESTIAL_CATALOG[satelliteOrbit.parent]?.name||satelliteOrbit.parent):o.orbitAU?' · '+o.orbitAU+(lang==='fr'?' UA':' AU'):'';entries.push({value:'c:'+o.id,label:tr('objectCelestial')+' · '+o.name+' · Ø '+dKm+' km'+orbit});}
+ for(const o of cosmicObjects){const dKm=(o.radius*2/1000).toLocaleString(lang==='fr'?'fr-FR':'en-US',{maximumFractionDigits:0});const satelliteOrbit=SATELLITE_ORBITS[o.key];const orbit=satelliteOrbit?' · '+(satelliteOrbit.radius/1000).toLocaleString(lang==='fr'?'fr-FR':'en-US',{maximumFractionDigits:0})+' km / '+localizeCelestialName(satelliteOrbit.parent,CELESTIAL_CATALOG[satelliteOrbit.parent]?.name||satelliteOrbit.parent):o.orbitAU?' · '+o.orbitAU+(lang==='fr'?' UA':' AU'):'';entries.push({value:'c:'+o.id,label:tr('objectCelestial')+' · '+localizeCelestialName(o.key,o.name)+' · Ø '+dKm+' km'+orbit});}
  const signature=entries.map(e=>e.value+':'+e.label).join('|');
  if(select.dataset.signature!==signature){
   select.replaceChildren();const empty=document.createElement('option');empty.value='';empty.textContent=tr("objectListEmpty");select.appendChild(empty);
@@ -1913,8 +1914,8 @@ function addCelestialObject(position=null,options={}){
   updateCosmicMode();
   selectedParticle=null;selectedBlackHole=null;selectedCosmicObject=body;showSelectionEditor();focusSelectedObject();refreshObjectList();
   const satelliteOrbit=SATELLITE_ORBITS[key];
-  const orbitText=satelliteOrbit?" · orbite="+(satelliteOrbit.radius/1000).toLocaleString(lang==="fr"?"fr-FR":"en-US",{maximumFractionDigits:0})+" km autour de "+CELESTIAL_CATALOG[satelliteOrbit.parent].name:item.orbitAU?" · a="+item.orbitAU+(lang==="fr"?" UA":" AU"):"";
-  setStatus(item.name+" · M="+item.mass.toExponential(3)+" kg · R="+item.radius.toExponential(3)+" m"+orbitText+(body.placementAdjusted?" · "+tr("safeOrbitPosition"):""));
+  const orbitText=satelliteOrbit?" · orbit="+(satelliteOrbit.radius/1000).toLocaleString(lang==="fr"?"fr-FR":"en-US",{maximumFractionDigits:0})+" km autour de "+CELESTIAL_CATALOG[satelliteOrbit.parent].name:item.orbitAU?" · a="+item.orbitAU+(lang==="fr"?" UA":" AU"):"";
+  setStatus(localizeCelestialName(key,item.name)+" · M="+item.mass.toExponential(3)+" kg · R="+item.radius.toExponential(3)+" m"+orbitText+(body.placementAdjusted?" · "+tr("safeOrbitPosition"):""));
   if(spacetime4DMode)updateSpacetime4D();
   updateGravitationalWaves(0);
  }
@@ -2044,6 +2045,14 @@ const SATELLITE_ORBITS={
  nereid:{parent:'neptune',radius:5513400000,inclinationDeg:7.2,eccentricity:.75},
  charon:{parent:'pluto',radius:19596000,inclinationDeg:.0,eccentricity:.0002}
 };
+const CELESTIAL_NAME_EN={
+ sun:"Sun",mercury:"Mercury",venus:"Venus",earth:"Earth",moon:"Moon",mars:"Mars",jupiter:"Jupiter",saturn:"Saturn",uranus:"Uranus",neptune:"Neptune",pluto:"Pluto",ceres:"Ceres",eris:"Eris",haumea:"Haumea",makemake:"Makemake",proximaB:"Proxima Centauri b",trappist1e:"TRAPPIST-1 e",kepler22b:"Kepler-22b",pegasi51b:"51 Pegasi b",vesta:"Vesta",pallas:"Pallas",juno:"Juno",hygiea:"Hygiea",psyche:"Psyche",eros:"Eros",bennu:"Bennu",itokawa:"Itokawa",halley:"Halley's Comet",ceresComet:"Comet 67P",charon:"Charon",io:"Io",europa:"Europa",ganymede:"Ganymede",callisto:"Callisto",titan:"Titan",triton:"Triton",nereid:"Nereid",enceladus:"Enceladus",rhea:"Rhea",iapetus:"Iapetus",miranda:"Miranda",ariel:"Ariel",umbriel:"Umbriel",titania:"Titania",oberon:"Oberon"
+};
+const CELESTIAL_CATEGORY_EN={
+ "Étoiles":"Stars","Planète tellurique":"Terrestrial planet","Géante gazeuse":"Gas giant","Géante glacée":"Ice giant","Exoplanète":"Exoplanet","Planète naine":"Dwarf planet","Satellite":"Natural satellite","Astéroïde":"Asteroid","Météoroïde":"Meteoroid","Comète":"Comet","Objet transneptunien":"Trans-Neptunian object","Quasar":"Quasar","Nébuleuse":"Nebula","Galaxie":"Galaxy","Galaxie elliptique":"Elliptical galaxy","Superamas":"Supercluster"
+};
+function localizeCelestialName(key,fallback){return lang==="fr"?fallback:(CELESTIAL_NAME_EN[key]||fallback);}
+function localizeCelestialCategory(category){return lang==="fr"?category:(CELESTIAL_CATEGORY_EN[category]||category);}
 // Build translated selectors only after every catalogue dependency exists.
 applyTranslations();
 let cosmicGravityConstant=0;
@@ -2363,8 +2372,8 @@ function mergeCelestialBodies(a,b){
   Math.max(0,a.luminosity||0)+Math.max(0,b.luminosity||0):0;
  const temperature=stellar?
   ((a.temperature||4500)*a.mass+(b.temperature||4500)*b.mass)/totalMass:0;
- const name=stellar?"Étoile fusionnée":"Corps céleste fusionné";
- const category=stellar?"Étoile fusionnée":"Corps planétaire fusionné";
+ const name=stellar?tr("mergedStar"):tr("mergedBody");
+ const category=stellar?tr("mergedStar"):tr("mergedBody");
 
  spawnCelestialImpact(position,Math.max(a.displayRadius,b.displayRadius),stellar);
  disposeCelestialBody(a);
@@ -3116,14 +3125,11 @@ function updateSpacetime4D(){
  spacetime4DLines.geometry.computeBoundingSphere();
 }
 
-function fourDButtonText(){
- if(lang==="fr")return spacetime4DMode?"ESPACE-TEMPS 4D : ACTIF":"ESPACE-TEMPS 4D : INACTIF";
- return spacetime4DMode?"4D SPACETIME: ON":"4D SPACETIME: OFF";
-}
+function fourDButtonText(){return tr(spacetime4DMode?"fourDOn":"fourDOff");}
 function updateTimeArrowsButton(){
  const el=document.getElementById("timeArrowsButton");
  if(!el)return;
- el.textContent=lang==="fr"?(timeArrowsVisible?"FLÈCHES TEMPORELLES : OUI":"FLÈCHES TEMPORELLES : NON"):(timeArrowsVisible?"TIME ARROWS: ON":"TIME ARROWS: OFF");
+ el.textContent=tr(timeArrowsVisible?"timeArrowsOn":"timeArrowsOff");
 }
 function toggleTimeArrows(){
  timeArrowsVisible=!timeArrowsVisible;
@@ -3146,7 +3152,7 @@ function toggleSpacetime4D(){
  if(cmbGroup)cmbGroup.visible=cmbVisible&&!spacetime4DMode;
  if(spacetime4DCMB)spacetime4DCMB.visible=cmbVisible&&spacetime4DMode;
  document.getElementById("fourDButton").textContent=fourDButtonText();
- document.getElementById("hudMode").textContent=spacetime4DMode?(lang==="fr"?"DIAGRAMME 4D : PASSÉ · PRÉSENT · FUTUR":"4D DIAGRAM: PAST · PRESENT · FUTURE"):tr("hudMode");
+ document.getElementById("hudMode").textContent=spacetime4DMode?tr("fourDHud"):tr("hudMode");
  if(spacetime4DMode)updateSpacetime4D();
 }
 function updateCosmicEpochLabel(){
