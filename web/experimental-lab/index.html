@@ -535,7 +535,7 @@ function setInterfaceLanguage(code){
  lang=code;
  const extra=EXTRA_LANG_UI[code]||{};
  T={...(translations[code]||translations.en),...extra};
- if(actionNames[code]){T.blackHole=actionNames[code][0];T.addCelestial=actionNames[code][1];}
+ // Optional per-language action labels are handled by EXTRA_TEXT and SOCIAL_LABELS.
  document.documentElement.lang=code;
  document.documentElement.dir=code==="ar"||code==="he"?"rtl":"ltr";
  try{localStorage.setItem("arrcc-language",code)}catch(e){}
