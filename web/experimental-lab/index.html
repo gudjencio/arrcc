@@ -143,7 +143,7 @@ select,.field{background:#080808;border:1px solid #303030;color:#ddd;border-radi
   </div>
   <div class="status" id="cosmicInfo" style="margin-top:0">ÉCHELLE COSMIQUE : inactive · les particules restent simulées individuellement</div>
   <div class="toolbar" id="experimentRecordControls" style="margin-top:0">
-    <label for="experimentSeed" style="color:#888;font-size:10px;letter-spacing:1px">EXPERIMENT SEED</label>
+    <label id="experimentSeedLabel" for="experimentSeed" style="color:#888;font-size:10px;letter-spacing:1px">EXPERIMENT SEED</label>
     <input id="experimentSeed" type="number" min="1" max="4294967295" step="1" value="20261228" aria-label="Experiment random seed" style="width:150px">
     <button class="secondary" id="applySeedButton" type="button" onclick="applyExperimentSeed()">APPLY SEED &amp; RESET</button>
     <button class="secondary" id="exportRunButton" type="button" onclick="exportExperimentRecord()">EXPORT EXPERIMENT RECORD</button>
@@ -185,21 +185,21 @@ select,.field{background:#080808;border:1px solid #303030;color:#ddd;border-radi
   <div class="notes" id="scienceNote">Model note: ARRCC includes a reduced-order astrophysical collision model (specific impact energy, material-dependent disruption threshold, cumulative bombardment, erosion and bounded fragmentation). It is not a validated hydrocode or full general-relativistic solver. Catalogue includes Standard Model fermions, antiparticles, photon, W±, Z, eight gluon colour states and Higgs, plus proton/neutron composites. No graviton is included: it is hypothetical and unobserved. Quarks/gluons are confined in nature; isolated display is illustrative. Quark masses are scheme-dependent; neutrino masses are placeholders. Interactions are simplified contact events: virtual-photon/gluon exchanges flash only during close encounters. Black-hole accretion emerges from orbiting particles; this is not a full general-relativity or QCD solver.</div>
 
   <section class="arrccLab" id="arrccMolecularLab">
-    <h2>ARRCC · MOLECULAR RECONSTRUCTION WORKSPACE</h2>
-    <p>Environnement de démonstration multi-zones : chaque zone possède son propre repère local, enregistré dans le repère monde de la scène. La rotation de la caméra ne modifie pas les coordonnées des zones.</p>
+    <h2 id="arrccMolecularTitle">ARRCC · MOLECULAR RECONSTRUCTION WORKSPACE</h2>
+    <p id="arrccMolecularIntro">Environnement de démonstration multi-zones : chaque zone possède son propre repère local, enregistré dans le repère monde de la scène. La rotation de la caméra ne modifie pas les coordonnées des zones.</p>
     <div class="arrccActions">
-      <button type="button" onclick="startMolecularZonePlacement()">PLACER UNE ZONE 3D</button>
-      <button type="button" class="secondary" onclick="addDemoMolecularZones()">CHARGER 2 ZONES DE DÉMONSTRATION</button>
-      <button type="button" onclick="runMolecularReconstruction()">SIMULER LA RESTAURATION</button>
-      <button type="button" class="secondary" onclick="clearMolecularZones()">EFFACER LES ZONES</button>
+      <button id="placeMolecularZoneButton" type="button" onclick="startMolecularZonePlacement()">PLACER UNE ZONE 3D</button>
+      <button id="loadMolecularDemoButton" type="button" class="secondary" onclick="addDemoMolecularZones()">CHARGER 2 ZONES DE DÉMONSTRATION</button>
+      <button id="runMolecularRepairButton" type="button" onclick="runMolecularReconstruction()">SIMULER LA RESTAURATION</button>
+      <button id="clearMolecularZonesButton" type="button" class="secondary" onclick="clearMolecularZones()">EFFACER LES ZONES</button>
     </div>
     <div class="arrccStats">
-      <div class="arrccStat"><span>ZONES ACTIVES</span><strong id="arrccZoneCount">0</strong></div>
-      <div class="arrccStat"><span>ENTITÉS ATOMIQUES VISUALISÉES</span><strong id="arrccAtomCount">0</strong></div>
-      <div class="arrccStat"><span>ÉTAT DU MODÈLE</span><strong id="arrccMolecularStatus">EN ATTENTE</strong></div>
+      <div class="arrccStat"><span id="activeZonesLabel">ZONES ACTIVES</span><strong id="arrccZoneCount">0</strong></div>
+      <div class="arrccStat"><span id="atomEntitiesLabel">ENTITÉS ATOMIQUES VISUALISÉES</span><strong id="arrccAtomCount">0</strong></div>
+      <div class="arrccStat"><span id="molecularStateLabel">ÉTAT DU MODÈLE</span><strong id="arrccMolecularStatus">EN ATTENTE</strong></div>
     </div>
     <div class="arrccZoneList" id="arrccZoneList"></div>
-    <p class="arrccNotice"><strong>Limite scientifique :</strong> cette première version restaure la géométrie d'un modèle 3D pédagogique à partir de coordonnées de référence. Elle ne calcule pas encore les liaisons quantiques, la dynamique moléculaire, la chimie réelle ni une réparation dans un organisme. Le repère monde est stable dans cette scène virtuelle ; une localisation physique indépendante de la position réelle d'un appareil nécessitera ultérieurement un système de suivi spatial et un recalage sur le sujet.</p>
+    <p class="arrccNotice"><strong id="molecularLimitTitle">Limite scientifique :</strong> <span id="molecularLimitText">cette première version restaure la géométrie d'un modèle 3D pédagogique à partir de coordonnées de référence. Elle ne calcule pas encore les liaisons quantiques, la dynamique moléculaire, la chimie réelle ni une réparation dans un organisme. Le repère monde est stable dans cette scène virtuelle ; une localisation physique indépendante de la position réelle d'un appareil nécessitera ultérieurement un système de suivi spatial et un recalage sur le sujet.</span></p>
   </section>
 
   <div class="footer">ARRCC · ASTROPHYSICAL RESEARCH & RELATIVISTIC COSMIC COMPUTING</div>
@@ -510,8 +510,12 @@ const PARTICLE_NAMES={
 };
 function particleName(type){return (PARTICLE_NAMES[lang]||PARTICLE_NAMES.en)[type]||SPECIES[type].name}
 function applyTranslations(){
- const map={normalTimeButton:"normalTime",blackHoleButton:"blackHole",subtitle:"subtitle",particlesLabel:"particles",timeLabel:"time",expansionLabel:"expansion",stateLabel:"state",hudMode:"hudMode",hudCLabel:"light",hudScaleLabel:"space",hudControls:"controls",welcomeTitle:"welcome",welcomeText:"intro",startButton:"start",addButton:"add",pauseButton:"pause",resetButton:"reset",readoutSpeedLabel:"speed",readoutEnergyLabel:"energy",readoutForceLabel:"force",readoutDistanceLabel:"arena",scienceNote:"note"};
+ const map={normalTimeButton:"normalTime",blackHoleButton:"blackHole",subtitle:"subtitle",particlesLabel:"particles",timeLabel:"time",expansionLabel:"expansion",stateLabel:"state",hudMode:"hudMode",hudCLabel:"light",hudScaleLabel:"space",hudControls:"controls",welcomeTitle:"welcome",welcomeText:"intro",startButton:"start",addButton:"add",pauseButton:"pause",resetButton:"reset",readoutSpeedLabel:"speed",readoutEnergyLabel:"energy",readoutForceLabel:"force",readoutDistanceLabel:"arena",scienceNote:"note",experimentSeedLabel:"experimentSeed",applySeedButton:"applySeedReset",exportRunButton:"exportRecord",objectListLabel:"objectList",arrccMolecularTitle:"molecularTitle",arrccMolecularIntro:"molecularIntro",placeMolecularZoneButton:"placeZone",loadMolecularDemoButton:"loadDemoZones",runMolecularRepairButton:"simulateRestoration",clearMolecularZonesButton:"clearZones",activeZonesLabel:"activeZones",atomEntitiesLabel:"atomEntities",molecularStateLabel:"modelState",molecularLimitTitle:"scientificLimit",molecularLimitText:"scientificLimitText"};
  Object.keys(map).forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=tr(map[id])});
+ const cameraLabels={cameraBackButton:"cameraBack",solarSystemViewButton:"showSolarSystem",zoomInButton:"zoomIn",zoomOutButton:"zoomOut",zoomResetButton:"resetZoom"};
+ Object.entries(cameraLabels).forEach(([id,key])=>{const el=document.getElementById(id);if(el){el.title=tr(key);el.setAttribute("aria-label",tr(key));}});
+ const canvasLabel=document.getElementById("scene");if(canvasLabel)canvasLabel.setAttribute("aria-label",tr("canvasLabel"));
+ const cameraControls=document.querySelector(".cameraControls");if(cameraControls)cameraControls.setAttribute("aria-label",tr("cameraControls"));
  document.getElementById("cubeButton").textContent=tr("cubeOn");if(document.getElementById("horizonButton"))document.getElementById("horizonButton").textContent=tr("horizonOn");document.getElementById("gridButton").textContent=tr(spacetimeGridVisible?"gridOn":"gridOff");if(document.getElementById("clearParticlesButton"))document.getElementById("clearParticlesButton").textContent=tr("clearParticles");document.getElementById("cmbButton").textContent=tr("cmbOn");document.getElementById("timeRateLabel").textContent=tr("timeRate");document.getElementById("selectionTitle").textContent=tr("selectionTitle");document.getElementById("editTypeLabel").textContent=tr("editType");document.getElementById("editMassLabel").textContent=tr("editMass");document.getElementById("editChargeLabel").textContent=tr("editCharge");document.getElementById("editRadiusLabel").textContent=tr("editRadius");document.getElementById("editSpinLabel").textContent=tr("editSpin");document.getElementById("applyEditButton").textContent=tr("applyEdit");document.getElementById("deleteSelectedButton").textContent=tr("deleteSelected");document.getElementById("deselectButton").textContent=tr("deselect");document.getElementById("selectionHint").textContent=tr("selectionHint");
  const select=document.getElementById("particleType"),editSelect=document.getElementById("editType");
  const previous=select.value||"photon",previousEdit=editSelect.value||"photon";
