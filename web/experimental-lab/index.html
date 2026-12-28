@@ -205,7 +205,7 @@ select,.field{background:#080808;border:1px solid #303030;color:#ddd;border-radi
   <div class="footer">ARRCC · ASTROPHYSICAL RESEARCH & RELATIVISTIC COSMIC COMPUTING</div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onerror="this.onerror=null;this.src='https://unpkg.com/three@0.128.0/build/three.min.js'"></script>
+
 <script>
 "use strict";
 
@@ -409,7 +409,7 @@ let T=translations[lang]||translations.en;
 document.documentElement.lang=lang;
 document.documentElement.dir=lang==="ar"?"rtl":"ltr";
 const EXTRA_TEXT={
- en:{normalTime:"NORMAL TIME · 1×",cubeOn:"CUBE: VISIBLE",cubeOff:"CUBE: HIDDEN",gridOn:"SPACETIME GRID: VISIBLE",gridOff:"SPACETIME GRID: HIDDEN",clearParticles:"CLEAR RESIDUAL PARTICLES",horizonOn:"HORIZON: VISIBLE",horizonOff:"HORIZON: HIDDEN",cmbOn:"CMB: VISIBLE",cmbOff:"CMB: HIDDEN",timeRate:"TIME FLOW · 1× = REAL TIME",selectionTitle:"SELECTED OBJECT",editType:"PARTICLE TYPE",editMass:"MASS (kg)",editCharge:"CHARGE (e)",editRadius:"EFFECTIVE RADIUS (m)",editSpin:"DIMENSIONLESS SPIN (0–0.998)",applyEdit:"APPLY CHANGES",deleteSelected:"DELETE SELECTED",deselect:"DESELECT",selectionHint:"Click a particle or black hole in the 3D scene to select it. Non-standard particle properties make the particle unstable in this simplified model.",unstable:"NON-STANDARD PARTICLE: UNSTABLE",converted:"PARTICLE MATCHED TO KNOWN SPECIES",deleted:"SELECTED OBJECT DELETED",blackHoleSelected:"BLACK HOLE SELECTED",particleSelected:"PARTICLE SELECTED",maxReached:"PARTICLE LIMIT REACHED (500)",added:"PARTICLE ADDED",blackHole:"ADD BLACK HOLE",blackHoleCreated:"BLACK HOLE CREATED",blackHolesMerged:"BLACK HOLES MERGED",finalMassLabel:"FINAL MASS",spinLabel:"SPIN",eventHorizon:"EVENT HORIZON"},fr:{normalTime:"TEMPS NORMAL · 1×",cubeOn:"CUBE : VISIBLE",cubeOff:"CUBE : INVISIBLE",gridOn:"GRILLE DE L’ESPACE-TEMPS : VISIBLE",gridOff:"GRILLE DE L’ESPACE-TEMPS : INVISIBLE",clearParticles:"EFFACER LES PARTICULES RÉSIDUELLES",horizonOn:"HORIZON : VISIBLE",horizonOff:"HORIZON : INVISIBLE",cmbOn:"FDC : VISIBLE",cmbOff:"FDC : INVISIBLE",timeRate:"ÉCOULEMENT DU TEMPS · 1× = TEMPS RÉEL",selectionTitle:"OBJET SÉLECTIONNÉ",editType:"TYPE DE PARTICULE",editMass:"MASSE (kg)",editCharge:"CHARGE (e)",editRadius:"RAYON EFFECTIF (m)",editSpin:"ROTATION SANS DIMENSION (0–0,998)",applyEdit:"APPLIQUER LES MODIFICATIONS",deleteSelected:"SUPPRIMER LA SÉLECTION",deselect:"DÉSÉLECTIONNER",selectionHint:"Clique sur une particule ou un trou noir dans la scène 3D pour le sélectionner. Des propriétés non standard rendent une particule instable dans ce modèle simplifié.",unstable:"PARTICULE NON STANDARD : INSTABLE",converted:"PARTICULE IDENTIFIÉE COMME ESPÈCE CONNUE",deleted:"OBJET SÉLECTIONNÉ SUPPRIMÉ",blackHoleSelected:"TROU NOIR SÉLECTIONNÉ",particleSelected:"PARTICULE SÉLECTIONNÉE",maxReached:"LIMITE DE 500 PARTICULES ATTEINTE",added:"PARTICULE AJOUTÉE",blackHole:"AJOUTER UN TROU NOIR",blackHoleCreated:"TROU NOIR CRÉÉ",blackHolesMerged:"FUSION DE TROUS NOIRS",finalMassLabel:"MASSE FINALE",spinLabel:"ROTATION",eventHorizon:"HORIZON DES ÉVÉNEMENTS"},es:{maxReached:"LÍMITE DE 500 PARTÍCULAS ALCANZADO",added:"PARTÍCULA AÑADIDA",blackHole:"AÑADIR AGUJERO NEGRO"},de:{maxReached:"GRENZE VON 500 TEILCHEN ERREICHT",added:"TEILCHEN HINZUGEFÜGT",blackHole:"SCHWARZES LOCH HINZUFÜGEN"},it:{maxReached:"LIMITE DI 500 PARTICELLE RAGGIUNTO",added:"PARTICELLA AGGIUNTA",blackHole:"AGGIUNGI UN BUCO NERO"},pt:{maxReached:"LIMITE DE 500 PARTÍCULAS ATINGIDO",added:"PARTÍCULA ADICIONADA",blackHole:"ADICIONAR BURACO NEGRO"},nl:{maxReached:"LIMIET VAN 500 DEELTJES BEREIKT",added:"DEELTJE TOEGEVOEGD",blackHole:"ZWART GAT TOEVOEGEN"},ar:{maxReached:"تم بلوغ حد 500 جسيمًا",added:"تمت إضافة الجسيم",blackHole:"إضافة ثقب أسود"},zh:{maxReached:"已达到 500 个粒子的上限",added:"已添加粒子",blackHole:"添加黑洞"},ja:{maxReached:"粒子数の上限（500）に達しました",added:"粒子を追加しました",blackHole:"ブラックホールを追加"},ru:{maxReached:"ДОСТИГНУТ ЛИМИТ 500 ЧАСТИЦ",added:"ЧАСТИЦА ДОБАВЛЕНА",blackHole:"ДОБАВИТЬ ЧЁРНУЮ ДЫРУ"}
+ en:{labStartFailed:"The 3D laboratory could not start. Check your connection and reload the page.",normalTime:"NORMAL TIME · 1×",cubeOn:"CUBE: VISIBLE",cubeOff:"CUBE: HIDDEN",gridOn:"SPACETIME GRID: VISIBLE",gridOff:"SPACETIME GRID: HIDDEN",clearParticles:"CLEAR RESIDUAL PARTICLES",horizonOn:"HORIZON: VISIBLE",horizonOff:"HORIZON: HIDDEN",cmbOn:"CMB: VISIBLE",cmbOff:"CMB: HIDDEN",timeRate:"TIME FLOW · 1× = REAL TIME",selectionTitle:"SELECTED OBJECT",editType:"PARTICLE TYPE",editMass:"MASS (kg)",editCharge:"CHARGE (e)",editRadius:"EFFECTIVE RADIUS (m)",editSpin:"DIMENSIONLESS SPIN (0–0.998)",applyEdit:"APPLY CHANGES",deleteSelected:"DELETE SELECTED",deselect:"DESELECT",selectionHint:"Click a particle or black hole in the 3D scene to select it. Non-standard particle properties make the particle unstable in this simplified model.",unstable:"NON-STANDARD PARTICLE: UNSTABLE",converted:"PARTICLE MATCHED TO KNOWN SPECIES",deleted:"SELECTED OBJECT DELETED",blackHoleSelected:"BLACK HOLE SELECTED",particleSelected:"PARTICLE SELECTED",maxReached:"PARTICLE LIMIT REACHED (500)",added:"PARTICLE ADDED",blackHole:"ADD BLACK HOLE",blackHoleCreated:"BLACK HOLE CREATED",blackHolesMerged:"BLACK HOLES MERGED",finalMassLabel:"FINAL MASS",spinLabel:"SPIN",eventHorizon:"EVENT HORIZON"},fr:{labStartFailed:"Le laboratoire 3D n’a pas pu démarrer. Vérifie ta connexion puis recharge la page.",normalTime:"TEMPS NORMAL · 1×",cubeOn:"CUBE : VISIBLE",cubeOff:"CUBE : INVISIBLE",gridOn:"GRILLE DE L’ESPACE-TEMPS : VISIBLE",gridOff:"GRILLE DE L’ESPACE-TEMPS : INVISIBLE",clearParticles:"EFFACER LES PARTICULES RÉSIDUELLES",horizonOn:"HORIZON : VISIBLE",horizonOff:"HORIZON : INVISIBLE",cmbOn:"FDC : VISIBLE",cmbOff:"FDC : INVISIBLE",timeRate:"ÉCOULEMENT DU TEMPS · 1× = TEMPS RÉEL",selectionTitle:"OBJET SÉLECTIONNÉ",editType:"TYPE DE PARTICULE",editMass:"MASSE (kg)",editCharge:"CHARGE (e)",editRadius:"RAYON EFFECTIF (m)",editSpin:"ROTATION SANS DIMENSION (0–0,998)",applyEdit:"APPLIQUER LES MODIFICATIONS",deleteSelected:"SUPPRIMER LA SÉLECTION",deselect:"DÉSÉLECTIONNER",selectionHint:"Clique sur une particule ou un trou noir dans la scène 3D pour le sélectionner. Des propriétés non standard rendent une particule instable dans ce modèle simplifié.",unstable:"PARTICULE NON STANDARD : INSTABLE",converted:"PARTICULE IDENTIFIÉE COMME ESPÈCE CONNUE",deleted:"OBJET SÉLECTIONNÉ SUPPRIMÉ",blackHoleSelected:"TROU NOIR SÉLECTIONNÉ",particleSelected:"PARTICULE SÉLECTIONNÉE",maxReached:"LIMITE DE 500 PARTICULES ATTEINTE",added:"PARTICULE AJOUTÉE",blackHole:"AJOUTER UN TROU NOIR",blackHoleCreated:"TROU NOIR CRÉÉ",blackHolesMerged:"FUSION DE TROUS NOIRS",finalMassLabel:"MASSE FINALE",spinLabel:"ROTATION",eventHorizon:"HORIZON DES ÉVÉNEMENTS"},es:{maxReached:"LÍMITE DE 500 PARTÍCULAS ALCANZADO",added:"PARTÍCULA AÑADIDA",blackHole:"AÑADIR AGUJERO NEGRO"},de:{maxReached:"GRENZE VON 500 TEILCHEN ERREICHT",added:"TEILCHEN HINZUGEFÜGT",blackHole:"SCHWARZES LOCH HINZUFÜGEN"},it:{maxReached:"LIMITE DI 500 PARTICELLE RAGGIUNTO",added:"PARTICELLA AGGIUNTA",blackHole:"AGGIUNGI UN BUCO NERO"},pt:{maxReached:"LIMITE DE 500 PARTÍCULAS ATINGIDO",added:"PARTÍCULA ADICIONADA",blackHole:"ADICIONAR BURACO NEGRO"},nl:{maxReached:"LIMIET VAN 500 DEELTJES BEREIKT",added:"DEELTJE TOEGEVOEGD",blackHole:"ZWART GAT TOEVOEGEN"},ar:{maxReached:"تم بلوغ حد 500 جسيمًا",added:"تمت إضافة الجسيم",blackHole:"إضافة ثقب أسود"},zh:{maxReached:"已达到 500 个粒子的上限",added:"已添加粒子",blackHole:"添加黑洞"},ja:{maxReached:"粒子数の上限（500）に達しました",added:"粒子を追加しました",blackHole:"ブラックホールを追加"},ru:{maxReached:"ДОСТИГНУТ ЛИМИТ 500 ЧАСТИЦ",added:"ЧАСТИЦА ДОБАВЛЕНА",blackHole:"ДОБАВИТЬ ЧЁРНУЮ ДЫРУ"}
 };
 Object.assign(EXTRA_TEXT.en,{
  experimentSeed:"EXPERIMENT SEED",applySeedReset:"APPLY SEED & RESET",exportRecord:"EXPORT EXPERIMENT RECORD",objectList:"OBJECTS PRESENT",objectListEmpty:"Choose an existing object…",objectParticle:"PARTICLE",objectBlackHole:"BLACK HOLE",objectCelestial:"CELESTIAL BODY",
@@ -3581,21 +3581,58 @@ document.addEventListener("visibilitychange", () => {
   }
 });
 
-try{
- init3D();
- // The solar system is the default scene; the particle environment remains available after reset.
- seedExperiment(experimentSeed);
- const seedInput=document.getElementById("experimentSeed");if(seedInput)seedInput.value=String(experimentSeed);
- initializeDefaultSolarSystem();
- refreshObjectList();
- updateVultaZoneUI();
- running=false;updateStateText();updateParticleCount();updateSelectedReadout();
- document.getElementById("fourDButton").textContent=fourDButtonText();
- updateTimeArrowsButton();document.getElementById("pauseButton").disabled=true;
- updateCosmicEpochLabel();
- const hubbleLabel=document.getElementById("hubbleFlowLabel");if(hubbleLabel)hubbleLabel.textContent=tr("hubbleFlowLabel");
- animate(0);
-}catch(err){console.error(err);setStatus(tr("noThree"));document.getElementById("welcomeText").textContent=tr("noThree")}
+function showLabStartupError(error){
+ console.error("ARRCC 3D laboratory startup failed:",error);
+ const message=tr("labStartFailed");
+ const overlay=document.getElementById("overlay");
+ if(overlay)overlay.classList.remove("hidden");
+ const title=document.getElementById("welcomeTitle");
+ const description=document.getElementById("welcomeText");
+ if(title)title.textContent=tr("welcome");
+ if(description)description.textContent=message;
+ const status=document.getElementById("status");
+ if(status)status.textContent=message;
+}
+function startLab(){
+ try{
+  init3D();
+  // One shared laboratory shell hosts the selected experiment; the default experiment is the Solar System.
+  seedExperiment(experimentSeed);
+  const seedInput=document.getElementById("experimentSeed");if(seedInput)seedInput.value=String(experimentSeed);
+  initializeDefaultSolarSystem();
+  refreshObjectList();
+  updateVultaZoneUI();
+  running=false;updateStateText();updateParticleCount();updateSelectedReadout();
+  document.getElementById("fourDButton").textContent=fourDButtonText();
+  updateTimeArrowsButton();document.getElementById("pauseButton").disabled=true;
+  updateCosmicEpochLabel();
+  const hubbleLabel=document.getElementById("hubbleFlowLabel");if(hubbleLabel)hubbleLabel.textContent=tr("hubbleFlowLabel");
+  animate(0);
+ }catch(err){showLabStartupError(err)}
+}
+function loadThreeLibrary(){
+ if(window.THREE)return Promise.resolve();
+ const sources=[
+  "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
+  "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js",
+  "https://unpkg.com/three@0.128.0/build/three.min.js"
+ ];
+ return sources.reduce((attempt,src)=>attempt.catch(()=>new Promise((resolve,reject)=>{
+  const script=document.createElement("script");
+  let settled=false;
+  const finish=(ok)=>{
+   if(settled)return;settled=true;clearTimeout(timeout);
+   if(ok&&window.THREE){resolve();return;}
+   script.remove();reject(new Error("Three.js could not be loaded from "+src));
+  };
+  const timeout=setTimeout(()=>finish(false),12000);
+  script.src=src;script.async=true;
+  script.onload=()=>finish(!!window.THREE);
+  script.onerror=()=>finish(false);
+  document.head.appendChild(script);
+ })),Promise.reject(new Error("No Three.js source available")));
+}
+loadThreeLibrary().then(startLab).catch(showLabStartupError);
 </script>
 </body>
 </html>
