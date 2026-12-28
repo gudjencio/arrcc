@@ -100,6 +100,8 @@ select,.field{background:#080808;border:1px solid #303030;color:#ddd;border-radi
   <div class="viewport">
     <canvas id="scene" aria-label="Scène 3D interactive du laboratoire arrcc"></canvas>
     <div class="cameraControls" aria-label="Commandes de caméra">
+      <button type="button" id="cameraBackButton" aria-label="Revenir à l’échelle précédente" title="Revenir à l’échelle précédente">↶</button>
+      <button type="button" id="solarSystemViewButton" aria-label="Afficher le système solaire" title="Afficher le système solaire">◎</button>
       <button type="button" id="zoomInButton" aria-label="Zoomer" title="Zoomer">+</button>
       <button type="button" id="zoomOutButton" aria-label="Dézoomer" title="Dézoomer">−</button>
       <button type="button" id="zoomResetButton" aria-label="Réinitialiser le zoom" title="Réinitialiser le zoom">⛶</button>
@@ -574,6 +576,8 @@ let timeRate=1;
 let pointerStart=null;
 let cameraTheta=.75,cameraPhi=1.08,cameraDistance=5.8;
 let cameraFocusTarget=new THREE.Vector3(),cameraFocusCurrent=new THREE.Vector3();
+const cameraViewHistory=[];
+const MAX_CAMERA_VIEW_HISTORY=32;
 let dragging=false,lastPointer={x:0,y:0};
 const activePointers=new Map();
 let pinchStartDistance=0,pinchStartZoom=0;
@@ -738,7 +742,9 @@ function init3D(){
  window.addEventListener("pointercancel",onPointerUp);
  document.getElementById("zoomInButton").addEventListener("click",()=>zoomCamera(.78));
  document.getElementById("zoomOutButton").addEventListener("click",()=>zoomCamera(1.28));
- document.getElementById("zoomResetButton").addEventListener("click",()=>{cameraDistance=CAMERA_ZOOM_DEFAULT;});
+ document.getElementById("zoomResetButton").addEventListener("click",returnToSolarSystemView);
+ document.getElementById("cameraBackButton").addEventListener("click",restorePreviousCameraView);
+ document.getElementById("solarSystemViewButton").addEventListener("click",returnToSolarSystemView);
 
  document.getElementById("timeRate").addEventListener("input",e=>{timeRate=Number(e.target.value);document.getElementById("timeRateValue").textContent=timeRate.toFixed(1)+"×"});
  canvas.addEventListener("wheel",e=>{e.preventDefault();cameraDistance=THREE.MathUtils.clamp(cameraDistance*Math.exp(e.deltaY*.00115),CAMERA_ZOOM_MIN,CAMERA_ZOOM_MAX);},{passive:false});
@@ -860,6 +866,18 @@ function updateCamera(){
  camera.lookAt(cameraFocusCurrent);
  updateDeepSpaceLOD();
 }
+function saveCameraView(){
+ cameraViewHistory.push({focus:cameraFocusTarget.clone(),distance:cameraDistance,theta:cameraTheta,phi:cameraPhi});
+ if(cameraViewHistory.length>MAX_CAMERA_VIEW_HISTORY)cameraViewHistory.shift();
+}
+function restorePreviousCameraView(){
+ const previous=cameraViewHistory.pop();
+ if(!previous)return;
+ cameraFocusTarget.copy(previous.focus);cameraDistance=previous.distance;cameraTheta=previous.theta;cameraPhi=previous.phi;
+}
+function returnToSolarSystemView(){
+ saveCameraView();cameraFocusTarget.set(0,0,0);cameraDistance=CAMERA_ZOOM_DEFAULT;cameraTheta=.75;cameraPhi=1.08;
+}
 function focusSelectedObject(){
  if(!camera)return;
  let object=null,renderRadius=.02;
@@ -867,6 +885,7 @@ function focusSelectedObject(){
  else if(selectedBlackHole){object=selectedBlackHole.core;renderRadius=selectedBlackHole.visualRadius||.01;}
  else if(selectedParticle){object=selectedParticle.mesh;renderRadius=selectedParticle.visualRadius||.015;}
  if(!object)return;
+ saveCameraView();
  object.getWorldPosition(cameraFocusTarget);
  // Keep the selected body comfortably large in frame, including Earth and small moons.
  cameraDistance=THREE.MathUtils.clamp(renderRadius*3.2,CAMERA_ZOOM_MIN*1.5,CAMERA_ZOOM_MAX);
