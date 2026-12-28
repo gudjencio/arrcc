@@ -630,18 +630,18 @@ let selectedCosmicObject=null;
 let objectListClock=0,cosmicLabelClock=0;
 const sharedParticleGeometries=new Map();
 const sharedGlowMaterials=new Map();
-const sceneRaycaster=new THREE.Raycaster();
+let sceneRaycaster=null;
 let arenaBoundaryVisible=true,horizonsVisible=true,cmbVisible=true,spacetimeGridVisible=true;
 let timeRate=1;
 let pointerStart=null;
 let cameraTheta=.75,cameraPhi=1.08,cameraDistance=5.8;
-let cameraFocusTarget=new THREE.Vector3(),cameraFocusCurrent=new THREE.Vector3();
+let cameraFocusTarget=null,cameraFocusCurrent=null;
 const cameraViewHistory=[];
 const MAX_CAMERA_VIEW_HISTORY=32;
 let dragging=false,lastPointer={x:0,y:0};
 const activePointers=new Map();
 let pinchStartDistance=0,pinchStartZoom=0;
-let placementRequest=null,placementPreview=null,placementPlane=new THREE.Plane(),placementPoint=new THREE.Vector3();
+let placementRequest=null,placementPreview=null,placementPlane=null,placementPoint=null;
 const CAMERA_ZOOM_MIN=.0000001,CAMERA_ZOOM_MAX=20000000000000,CAMERA_ZOOM_DEFAULT=5.8;
 let forceMagnitude=0;
 let mediators=[];
@@ -763,6 +763,10 @@ function updateDeepSpaceLOD(){
 
 function init3D(){
  if(!window.THREE)throw new Error("Three.js unavailable");
+ // Construct Three.js objects only after confirming the library is present.
+ sceneRaycaster=new THREE.Raycaster();
+ cameraFocusTarget=new THREE.Vector3();cameraFocusCurrent=new THREE.Vector3();
+ placementPlane=new THREE.Plane();placementPoint=new THREE.Vector3();
  renderer=new THREE.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:"high-performance"});
  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,.85));
  renderer.info.autoReset=true;
