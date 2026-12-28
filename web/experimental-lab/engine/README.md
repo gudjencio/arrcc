@@ -7,11 +7,12 @@ language interface.
 ## Runtime contract
 
 - `engine/lab-runtime.js` owns experiment registration and startup sequencing.
+- `engine/lab-engine.js` owns the shared Three.js renderer, camera, simulation loop, controls and existing model services.
 - `experiments/*.js` register one experiment by a stable, unique ID.
 - The HTML shell selects an experiment with `data-experiment`.
 - An experiment receives a narrow API from the shared shell. It initializes its own
   model and must not create another canvas, renderer or page shell.
-- The renderer and simulation loop remain owned by the shared laboratory.
+- The renderer and simulation loop remain owned by the shared laboratory. The engine is now loaded as a separate source file rather than embedded in the HTML page.
 
 The current Solar System module is the first adapter. The existing physical model is
 still hosted by the laboratory page; extracting individual scientific models into
@@ -31,6 +32,7 @@ and startup boundary without rewriting or discarding the existing model.
 ## Current limitations
 
 This is an incremental integration boundary, not a claim that every existing model
-has already been extracted. The shared renderer and legacy model code are still in
-`web/experimental-lab/index.html`. Each experiment needs a separate extraction and
-smoke test before it can be considered independently portable.
+has already been extracted. The shared renderer and legacy model code are now in
+`web/experimental-lab/engine/lab-engine.js`. The current scientific models are still
+co-located in that engine file; each model needs a separate extraction and smoke test
+before it can be considered independently portable.
