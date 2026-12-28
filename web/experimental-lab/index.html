@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -394,8 +394,17 @@ ja:{subtitle:"素粒子物理学研究室",particles:"粒子数",time:"シミュ
 ru:{subtitle:"ЛАБОРАТОРИЯ ФИЗИКИ ЧАСТИЦ",particles:"ЧАСТИЦЫ",time:"ВРЕМЯ МОДЕЛИРОВАНИЯ",expansion:"МАСШТАБ ПРОСТРАНСТВА",state:"СОСТОЯНИЕ",paused:"ПАУЗА",running:"РАБОТАЕТ",hudMode:"ТРЁХМЕРНОЕ ПРОСТРАНСТВО-ВРЕМЯ",light:"СКОРОСТЬ СВЕТА",space:"МАСШТАБ ПРОСТРАНСТВА",controls:"ПЕРЕТАСКИВАЙТЕ ДЛЯ ПОВОРОТА · КОЛЕСО ДЛЯ МАСШТАБА",welcome:"ЛАБОРАТОРИЯ ЧАСТИЦ",intro:"Упрощённая 3D-среда: фотоны движутся со скоростью c, массивные частицы остаются ниже c. Это учебная визуальная модель, а не точная симуляция квантовых полей.",start:"НАЧАТЬ ЭКСПЕРИМЕНТ",add:"ДОБАВИТЬ ЧАСТИЦУ",pause:"ПАУЗА",resume:"ПРОДОЛЖИТЬ",reset:"СБРОС",expOn:"РАСШИРЕНИЕ: ВКЛ",expOff:"РАСШИРЕНИЕ: ВЫКЛ",speed:"ВЫБРАННАЯ СКОРОСТЬ",energy:"ВЫБРАННАЯ ЭНЕРГИЯ",force:"СУММАРНАЯ СИЛА",arena:"РАЗМЕР АРЕНЫ",ready:"ГОТОВО · ВЫБЕРИТЕ ЧАСТИЦУ",note:"Примечание: c — точное значение. Массы и энергии покоя приведены по справочным значениям. Взаимодействия упрощены; кварки и глюоны показаны схематично, конфайнмент КХД не моделируется.",added:"ЧАСТИЦА ДОБАВЛЕНА",resetDone:"ЭКСПЕРИМЕНТ СБРОШЕН",expansionOn:"КОСМИЧЕСКОЕ РАСШИРЕНИЕ ВКЛЮЧЕНО",expansionOff:"КОСМИЧЕСКОЕ РАСШИРЕНИЕ ВЫКЛЮЧЕНО",noThree:"Не удалось загрузить 3D-движок. Проверьте соединение с CDN Three.js."}
 };
 
-const langs=[...(navigator.languages||[]),navigator.language||"en"];
-let lang=(()=>{try{return localStorage.getItem("arrcc-language")||langs.map(x=>x.toLowerCase().split("-")[0]).find(x=>translations[x])||"en"}catch(e){return langs.map(x=>x.toLowerCase().split("-")[0]).find(x=>translations[x])||"en"}})();
+const langs=[...(navigator.languages||[]),navigator.language||"fr"];
+const browserLanguage=langs.map(x=>String(x).toLowerCase().split("-")[0]).find(x=>translations[x])||null;
+let lang=(()=>{
+ let saved=null;
+ try{
+  saved=localStorage.getItem("arrcc-language");
+  // Only an explicit choice made in the language selector overrides browser preferences.
+  if(localStorage.getItem("arrcc-language-explicit")==="true"&&saved&&translations[saved])return saved;
+ }catch(e){}
+ return browserLanguage||(saved&&translations[saved]?saved:"fr");
+})();
 let T=translations[lang]||translations.en;
 document.documentElement.lang=lang;
 document.documentElement.dir=lang==="ar"?"rtl":"ltr";
@@ -529,7 +538,7 @@ function applySocialLabels(){
  if(celestial)celestial.textContent=labels.addCelestial;
 }
 function populateLanguageSelector(){
- if(!LANGUAGE_NAMES[lang])lang="en";
+ if(!LANGUAGE_NAMES[lang])lang="fr";
  T={...(translations[lang]||translations.en),...(EXTRA_LANG_UI[lang]||{})};
  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"||lang==="he"?"rtl":"ltr";
  const select=document.getElementById("languageSelect"); if(!select)return;
@@ -547,7 +556,7 @@ function setInterfaceLanguage(code){
  // Optional per-language action labels are handled by EXTRA_TEXT and SOCIAL_LABELS.
  document.documentElement.lang=code;
  document.documentElement.dir=code==="ar"||code==="he"?"rtl":"ltr";
- try{localStorage.setItem("arrcc-language",code)}catch(e){}
+ try{localStorage.setItem("arrcc-language",code);localStorage.setItem("arrcc-language-explicit","true")}catch(e){}
  applyTranslations();
  // Refresh stateful content as well as static labels when the locale changes.
  if(threeReady){
