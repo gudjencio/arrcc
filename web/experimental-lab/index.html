@@ -422,12 +422,14 @@ Object.assign(EXTRA_TEXT.en,{
 Object.assign(EXTRA_TEXT.fr,{
  placementHint:"Placement : cliquez ou touchez l’emplacement souhaité dans la scène.",objectSelected:"OBJET SÉLECTIONNÉ",blackHoleSelectedStatus:"TROU NOIR SÉLECTIONNÉ",particleSelectedStatus:"PARTICULE SÉLECTIONNÉE",massPositive:"La masse doit être positive.",spinRange:"La rotation doit être comprise entre 0 et 0,998.",blackHoleUpdated:"Masse du trou noir mise à jour",invalidParticleProperties:"Propriétés de particule invalides.",safeOrbitPosition:"POSITION AJUSTÉE POUR UNE ORBITE SÛRE",stellarDisruption:"DÉSINTÉGRATION STELLAIRE",catastrophicFragmentation:"FRAGMENTATION CATASTROPHIQUE",stellarAccretion:"DÉSINTÉGRATION STELLAIRE",accretion:"ACCRÉTION",absorbedByBlackHole:"absorbé par le trou noir",residualParticlesCleared:"PARTICULES RÉSIDUELLES SUPPRIMÉES",seedApplied:"Graine {seed} appliquée. La scène initiale a été réinitialisée.",recordExported:"Rapport d’expérience exporté · graine {seed} · {particles} particules · {bodies} corps célestes.",cosmicSolarInfo:"ARRCC · GRAVITÉ À N CORPS · ÉROSION D’IMPACT · FRAGMENTATION · ACCRÉTION",cosmicBlackHoleInfo:"ÉCHELLE DE TROU NOIR · particules agrégées en champs thermiques et radiatifs",cosmicMicroInfo:"ÉCHELLE MICROSCOPIQUE · particules individuelles visibles",radiationFieldInfo:"MATIÈRE AGRÉGÉE · {particles} particules · {photons} photons · température locale maximale estimée : {temperature} K"
 });
+Object.assign(EXTRA_TEXT.en,{orbitLabel:"orbit",around:"around"});
 Object.assign(EXTRA_TEXT.en,{particleDestruction:"destroyed after 2 simulated seconds",stellarMerger:"STELLAR MERGER",impactAccretion:"IMPACT AND ACCRETION"});
 Object.assign(EXTRA_TEXT.en,{
  cancelPlacement:"CANCEL PLACEMENT",particleType:"Particle type",blackHoleType:"Black-hole type",celestialType:"Celestial body",experimentSeedAria:"Experiment random seed",hubbleFlowLabel:"HUBBLE RECESSION AT GRID EDGE",
  fourDOn:"4D SPACETIME: ON",fourDOff:"4D SPACETIME: OFF",timeArrowsOn:"TIME ARROWS: ON",timeArrowsOff:"TIME ARROWS: OFF",
  bhUltraMicro:"Ultra-microscopic · 10⁸ kg",bhMicro:"Micro / primordial · 10¹² kg",bhPrimordial:"Primordial · 10²² kg",bhIntermediate:"Intermediate · 10²⁶ kg",bhStellar:"Stellar · 10³⁰ kg",bhKerr:"Rotating Kerr · 10³⁰ kg",bhSupermassive:"Supermassive · ~4.3 million M☉",bhUltramassive:"Ultramassive · ~6.5 billion M☉"
 });
+Object.assign(EXTRA_TEXT.fr,{orbitLabel:"orbite",around:"autour de"});
 Object.assign(EXTRA_TEXT.fr,{particleDestruction:"destruction après 2 secondes simulées",stellarMerger:"FUSION STELLAIRE",impactAccretion:"IMPACT ET ACCRÉTION"});
 Object.assign(EXTRA_TEXT.fr,{
  cancelPlacement:"ANNULER LE PLACEMENT",particleType:"Type de particule",blackHoleType:"Type de trou noir",celestialType:"Corps céleste",experimentSeedAria:"Graine aléatoire de l’expérience",hubbleFlowLabel:"RÉCESSION DE HUBBLE AU BORD DE LA GRILLE",
@@ -572,7 +574,7 @@ function applyTranslations(){
    option.value=key;
    const satelliteOrbit=SATELLITE_ORBITS[key];
    const orbitalLabel=satelliteOrbit?" · "+(satelliteOrbit.radius/1000).toLocaleString(lang==="fr"?"fr-FR":"en-US",{maximumFractionDigits:0})+" km / "+localizeCelestialName(satelliteOrbit.parent,CELESTIAL_CATALOG[satelliteOrbit.parent]?.name||satelliteOrbit.parent):item.orbitAU?" · "+item.orbitAU+(lang==="fr"?" UA":" AU"):"";
-   option.textContent=(item.subtype?item.subtype+" — ":"")+localizeCelestialName(key,item.name)+" · Ø "+(item.radius*2/1000).toLocaleString(lang==="fr"?"fr-FR":"en-US",{maximumFractionDigits:0})+" km"+orbitalLabel;
+   option.textContent=(item.subtype?localizeCelestialSubtype(item.subtype)+" — ":"")+localizeCelestialName(key,item.name)+" · Ø "+(item.radius*2/1000).toLocaleString(lang==="fr"?"fr-FR":"en-US",{maximumFractionDigits:0})+" km"+orbitalLabel;
    group.appendChild(option);
   }
   if(CELESTIAL_CATALOG[previousCelestial])celestialSelect.value=previousCelestial;
@@ -1917,7 +1919,7 @@ function addCelestialObject(position=null,options={}){
   updateCosmicMode();
   selectedParticle=null;selectedBlackHole=null;selectedCosmicObject=body;showSelectionEditor();focusSelectedObject();refreshObjectList();
   const satelliteOrbit=SATELLITE_ORBITS[key];
-  const orbitText=satelliteOrbit?" · orbit="+(satelliteOrbit.radius/1000).toLocaleString(lang==="fr"?"fr-FR":"en-US",{maximumFractionDigits:0})+" km autour de "+CELESTIAL_CATALOG[satelliteOrbit.parent].name:item.orbitAU?" · a="+item.orbitAU+(lang==="fr"?" UA":" AU"):"";
+  const orbitText=satelliteOrbit?" · "+tr("orbitLabel")+"="+(satelliteOrbit.radius/1000).toLocaleString(lang==="fr"?"fr-FR":"en-US",{maximumFractionDigits:0})+" km "+tr("around")+" "+localizeCelestialName(satelliteOrbit.parent,CELESTIAL_CATALOG[satelliteOrbit.parent].name):item.orbitAU?" · a="+item.orbitAU+(lang==="fr"?" UA":" AU"):"";
   setStatus(localizeCelestialName(key,item.name)+" · M="+item.mass.toExponential(3)+" kg · R="+item.radius.toExponential(3)+" m"+orbitText+(body.placementAdjusted?" · "+tr("safeOrbitPosition"):""));
   if(spacetime4DMode)updateSpacetime4D();
   updateGravitationalWaves(0);
@@ -2054,8 +2056,41 @@ const CELESTIAL_NAME_EN={
 const CELESTIAL_CATEGORY_EN={
  "Étoiles":"Stars","Planète tellurique":"Terrestrial planet","Géante gazeuse":"Gas giant","Géante glacée":"Ice giant","Exoplanète":"Exoplanet","Planète naine":"Dwarf planet","Satellite":"Natural satellite","Astéroïde":"Asteroid","Météoroïde":"Meteoroid","Comète":"Comet","Objet transneptunien":"Trans-Neptunian object","Quasar":"Quasar","Nébuleuse":"Nebula","Galaxie":"Galaxy","Galaxie elliptique":"Elliptical galaxy","Superamas":"Supercluster"
 };
+const CELESTIAL_SUBTYPE_EN={
+ "Étoile de séquence principale":"Main-sequence star","Étoile blanche de séquence principale":"White main-sequence star","Naine blanche":"White dwarf","Naine rouge":"Red dwarf","Supergéante rouge":"Red supergiant","Supergéante bleue":"Blue supergiant","Étoile à neutrons":"Neutron star"
+};
+CELESTIAL_NAME_EN.meteorite="Rocky meteoroid";
+CELESTIAL_NAME_EN.ironMeteor="Metallic meteoroid";
+CELESTIAL_NAME_EN.europa="Europa (Jupiter)";
+CELESTIAL_NAME_EN.juno="3 Juno";
+CELESTIAL_NAME_EN.hygiea="10 Hygiea";
+CELESTIAL_NAME_EN.psyche="16 Psyche";
+CELESTIAL_NAME_EN.davida="511 Davida";
+CELESTIAL_NAME_EN.interamnia="704 Interamnia";
+CELESTIAL_NAME_EN.lutetia="21 Lutetia";
+CELESTIAL_NAME_EN.orcus="90482 Orcus";
+CELESTIAL_NAME_EN.quaoar="50000 Quaoar";
+CELESTIAL_NAME_EN.gonggong="225088 Gonggong";
+CELESTIAL_NAME_EN.salacia="120347 Salacia";
+CELESTIAL_NAME_EN.sedna="90377 Sedna";
+CELESTIAL_NAME_EN.enceladus="Enceladus";
+CELESTIAL_NAME_EN.rhea="Rhea";
+CELESTIAL_NAME_EN.iapetus="Iapetus";
+CELESTIAL_NAME_EN.nereid="Nereid";
+CELESTIAL_NAME_EN.proximaCentauri="Proxima Centauri";
+CELESTIAL_NAME_EN.betelgeuse="Betelgeuse";
+CELESTIAL_NAME_EN.neutronStar="Neutron star";
+CELESTIAL_NAME_EN.magnetar="Magnetar";
+CELESTIAL_NAME_EN.orionNebula="Orion Nebula";
+CELESTIAL_NAME_EN.crabNebula="Crab Nebula";
+CELESTIAL_NAME_EN.eagleNebula="Eagle Nebula";
+CELESTIAL_NAME_EN.milkyway="Milky Way";
+CELESTIAL_NAME_EN.andromeda="Andromeda Galaxy";
+CELESTIAL_NAME_EN.m87="M87 Galaxy";
+CELESTIAL_NAME_EN.laniakea="Laniakea Supercluster";
 function localizeCelestialName(key,fallback){return lang==="fr"?fallback:(CELESTIAL_NAME_EN[key]||fallback);}
 function localizeCelestialCategory(category){return lang==="fr"?category:(CELESTIAL_CATEGORY_EN[category]||category);}
+function localizeCelestialSubtype(subtype){return lang==="fr"?subtype:(CELESTIAL_SUBTYPE_EN[subtype]||subtype);}
 // Build translated selectors only after every catalogue dependency exists.
 applyTranslations();
 let cosmicGravityConstant=0;
