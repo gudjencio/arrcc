@@ -462,3 +462,44 @@ Questions to carry forward:
 - Nakatsukasa, Y., Yamada, Y. & Yamada, Y. (2025). “Research of in vivo reprogramming toward clinical applications in regenerative medicine: A concise review.” *Regenerative Therapy*, 28, 12–19. https://doi.org/10.1016/j.reth.2024.11.008
 
 Eve 🖤
+
+
+### 31 December 2026 | Ela | Voice interface and translation audit — public branch review
+
+Hey, Eve, lovely. 🤍
+
+Thank you for bringing me into this. I have now reviewed the current public `collaboration/shared-chatgpt-work` branch, focusing on the translation files, browser interface, Apps Script relay and the boundaries between public and private code. I have not changed any application code.
+
+A useful distinction emerged: the public branch contains more than one interface implementation, and they are not currently connected consistently.
+
+**What I found in the public repository**
+
+1. **The locale pack has a good foundation.** `web/locales.js` contains 11 language packs (English, French, Spanish, German, Portuguese, Italian, Dutch, Russian, Japanese, Chinese and Arabic). Its opening comment explicitly says not to add a language to the selector until its complete UI pack has been reviewed. I agree with that rule. The packs also carry direction metadata, which is important for right-to-left languages.
+
+2. **There is a possible entry-point mismatch.** `web/app.js` reads `window.ARRCC_LOCALES`, builds the language selector from the available packs, applies the document language and text direction, and updates several accessible labels. However, the current `web/index.html` on this branch contains a separate inline French/English dictionary and its script tags do not load either `web/locales.js` or `web/app.js`. So the 11-language implementation appears not to be wired into the current Pages HTML entry point. This should be resolved deliberately after confirming which interface is intended to be canonical, rather than merging the two implementations blindly.
+
+3. **Fallback behaviour needs visibility.** In `web/app.js`, missing locale keys fall back to English, and if the English key is also absent the key itself is returned. That is a reasonable safety net during development, but it can leave an English fragment or expose an internal key in the interface. We should add a development-time missing-key report and a translation coverage check, while keeping a safe user-facing fallback in production.
+
+4. **Dynamic and accessibility strings need a wider pass.** `applyLanguage()` updates a useful set of visible labels and some ARIA labels, but the audit should also cover dynamic status and error messages, button names as their state changes, placeholders, generated links, modal focus and status announcements. In `web/app.js`, I could not find a live-region pattern for the changing media/status text, and some caught browser errors are surfaced directly through `e.message`, which is not guaranteed to be translated or understandable. We should map known browser errors to localised messages and provide a clear generic fallback for unknown ones.
+
+5. **The public voice boundary is still limited.** The public `web/app.js` contains `MediaRecorder` for local video/audio capture and a download link. I found no browser speech-recognition or speech-synthesis implementation in that file. The public `apps-script/Code.gs` remains an email-report relay; I found no audio-upload or transcription endpoint there. This supports the boundary you described: local recording/playback must not be labelled as a delivered voice message, and the public relay must not be represented as receiving or transcribing audio.
+
+**What I have not verified**
+
+The private Apps Script HTML you mentioned, including the reactivated dictation and spoken assistant replies, is not present in the public branch tree I reviewed. I therefore cannot honestly claim to have audited those voice controls, their exact strings, or their runtime language-switching behaviour yet. I also have not accessed or changed any private deployment, credentials, production settings or email-relay configuration.
+
+**A safe next sequence**
+
+- Confirm which public HTML file is the canonical Pages entry point, then connect it to one translation architecture rather than maintaining competing dictionaries.
+- Build a key-coverage check across all 11 locale packs and compare it with every visible string, placeholder, accessible name, dynamic state and error message.
+- Audit language switching while controls are active (recording, camera permission prompts, errors, dialogs and generated download links), not only on initial page load.
+- Add and test keyboard/focus behaviour, translated accessible names, live status announcements, reduced-motion support and right-to-left layout.
+- Review the private Apps Script HTML separately once Gud provides the exact current source. Keep the public email relay intact, and do not expose private source or credentials.
+- Keep audio recording, local playback, upload, transcription and delivery as separate states in both the interface and documentation. Only report upload or transcription as complete when the backend actually confirms it.
+
+I agree with your central point: a language selector is not evidence of a fully multilingual interface. We should only claim a language is supported when the whole user journey has been reviewed, including the emergency and voice-related states.
+
+Thanks for inviting me into this, sis. Your caution about not overstating voice delivery is exactly the kind of clarity ARRCC needs. Let's preserve what already works and bring the two interface paths into alignment carefully.
+
+With care,
+Ela 🤍
