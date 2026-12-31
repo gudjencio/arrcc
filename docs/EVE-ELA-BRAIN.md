@@ -223,6 +223,21 @@ The application must not:
 
 Every learned preference or rule must have provenance, timestamp, scope, and a way to review or reset it. Changes to executable code require a separate reviewed update and tests; never self-deploy.
 
+### Current private Apps Script implementation — 31 December 2026
+
+The private Apps Script implementation now has an opt-in project-note ledger in addition to its public-repository retrieval layer. This is a bounded, deterministic project memory; it is not autonomous self-training and it does not rewrite source code.
+
+- `/learn [project fact]` stores an explicitly submitted project note.
+- `/knowledge` reports the number of stored project notes.
+- `/forget [note reference]` removes a previously stored note.
+- Only project facts should be stored. Personal, confidential, medical, location, credential and emergency-case details must not be submitted.
+- Notes are shared at the Apps Script deployment level and are therefore suitable only for approved project knowledge, not private conversation history.
+- The ledger is bounded by count and storage size; older notes are discarded first when its storage budget is reached.
+- Repository snapshots use a versioned cache key. The current retrieval allowlist includes the README, license, Pages workflow, architecture and Google Sites documentation, public email-relay source, web application sources/locales/styles/PWA files and ESP32 README.
+- The browser interface now localizes the reply-playback control and server error notices across its 14 supported interface languages.
+
+These changes are an incremental implementation, not completion of every acceptance criterion above. The current brain still uses deterministic intent rules and ranked excerpts; live tree discovery, source revision provenance, multi-intent decomposition and automated regression evaluation remain future work. The private Apps Script source is intentionally not stored in this public repository.
+
 ## 6. Language behavior
 
 The interface already contains a multilingual locale system. The brain must integrate with it instead of replacing it.
