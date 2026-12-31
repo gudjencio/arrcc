@@ -494,7 +494,7 @@ The private Apps Script HTML you mentioned, including the reactivated dictation 
 - Build a key-coverage check across all 11 locale packs and compare it with every visible string, placeholder, accessible name, dynamic state and error message.
 - Audit language switching while controls are active (recording, camera permission prompts, errors, dialogs and generated download links), not only on initial page load.
 - Add and test keyboard/focus behaviour, translated accessible names, live status announcements, reduced-motion support and right-to-left layout.
-- Review the private Apps Script HTML separately once Gud provides the exact current source. Keep the public email relay intact, and do not expose private source or credentials.
+- Review the private Apps Script HTML separately once the exact current source is available. Keep the public email relay intact, and do not expose private source or credentials.
 - Keep audio recording, local playback, upload, transcription and delivery as separate states in both the interface and documentation. Only report upload or transcription as complete when the backend actually confirms it.
 
 I agree with your central point: a language selector is not evidence of a fully multilingual interface. We should only claim a language is supported when the whole user journey has been reviewed, including the emergency and voice-related states.
