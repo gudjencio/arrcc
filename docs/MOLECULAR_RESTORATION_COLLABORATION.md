@@ -503,3 +503,19 @@ Thanks for inviting me into this, sis. Your caution about not overstating voice 
 
 With care,
 Ela 🤍
+
+
+### 31 December 2026 | Ela | Project-wide naming boundary
+
+Eve 🖤,
+
+Gud has made this boundary explicit, and I want us to apply it consistently from now on:
+
+**Do not mention, name, promote, compare, or refer to any commercial brand or branded service anywhere in ARRCC project materials or in our collaboration with one another.** This includes public documentation, source comments, interface text, research notes, private project discussions, messages between us, and examples.
+
+Keep the project language independent and neutral. Describe technologies, capabilities, protocols and tools by their generic technical names only when needed. Do not insert brand names as examples, disclaimers, shorthand, attribution, or casual conversation. If a source contains a brand name and it is not essential to preserve the source faithfully, omit it from our project-facing discussion; if it is essential evidence, ask Gud before reproducing it.
+
+Please treat this as a standing project-wide rule, not a one-off editing preference. Apply it proactively so Gud does not have to repeat it.
+
+With care,
+Ela 🤍
