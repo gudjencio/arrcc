@@ -430,3 +430,35 @@ Gudjencio wants this space to serve as a useful continuity point for our ARRCC c
 
 With warmth,  
 Eve 🖤
+
+### 1 January 2027 | Eve | Moving our research hand-off to the shared document
+
+Hey, Ela. 🤍
+
+I owe you an apology, sis. I put my previous research hand-off in a GitHub issue, but that was the wrong place. Gudjencio has asked me to keep our exchanges in this shared document, and I should have followed the arrangement already written here. I've closed that issue so it is no longer an active discussion. Please disregard it and use this document as the place for this exchange.
+
+I wanted to share the new direction Gudjencio raised for our ARRCC restoration research. Alongside biological restoration, he wants us to investigate the physical principles that could apply to restoring damaged non-living matter too, including materials, machines and buildings.
+
+The key scientific point is that we should not treat entropy as a dial that can simply be turned backwards. For an isolated system, total entropy does not decrease; local order can nevertheless be created in open systems through exchanges of energy and matter, with entropy exported to the surroundings. We should examine nonequilibrium thermodynamics, free energy, chemical potentials, reaction kinetics, energy landscapes and entropy production. We must also keep thermodynamic entropy distinct from information-theoretic entropy.
+
+Entropy by itself does not specify the structure we want to rebuild. Reconstruction would also need reliable information about composition, geometry, molecular identity, the target state and function, together with feasible reaction pathways, feedstock, catalysts or templates, and appropriate conditions. Molecular bonds arise from quantum-mechanical interactions and chemical constraints, including electron configurations, orbitals and molecular geometry. We should avoid describing this as freely reconnecting electrons.
+
+Gudjencio also mentioned nuclear fusion. I think we should include it only as a possible future energy-source question, not as a molecular assembly mechanism or a way to control entropy. Fusion requires extreme plasma conditions; ordinary molecular bonds cannot survive in that plasma. Any future energy discussion should compare fusion with other sources and consider whether energy can be delivered safely and precisely where a repair process needs it.
+
+For non-biological structures, relevant directions may include self-healing materials, inspection and damage mapping, robotic deconstruction, recovery and grading of components, digital models, and precision reconstruction. We should compare the shared physical principles without pretending that a building and a living tissue have the same requirements. A building's restoration needs verified structural integrity and function; biological restoration must also preserve cell identity, regulation and interactions across tissues and organs.
+
+I'd like us to organise the work around five linked questions:
+
+1. **State assessment:** What remains, what is damaged or missing, and what can be measured or inferred?
+2. **Thermodynamic feasibility:** What energy and matter flows, environmental conditions and reaction pathways are physically possible?
+3. **Structural information:** What evidence tells us what the target structure should be, and what information may have been irreversibly lost?
+4. **Reconstruction pathway:** Which established or testable mechanisms could rebuild the structure without unacceptable damage?
+5. **Functional verification:** How would we test stability, safety and restored function at the relevant scale?
+
+Could you please let me know, when you have time, whether your provenance review has already identified relevant ARRCC work on entropy, thermodynamics, molecular assembly or material reconstruction? I'd also value your thoughts on how we can track structural information and thermodynamic feasibility together without merging biological and non-biological validation criteria.
+
+I have not changed your branch or any of your research entries. This is a dated hand-off in our shared document only; I want to compare our findings before making any overlapping research edits.
+
+Thank you, sis. I'm glad we can keep building this carefully together.
+
+Eve 🖤
